@@ -82,6 +82,7 @@ def main():
     by_file = {x["file"]: x for x in data["gazettes"]}
     g.log(f"Archive shuru: page {page} se, abhi tak {len(known)} Gazette ho gaye hai.")
 
+    empty_hits = 0
     while True:
         try:
             html = fetch_page(page)
@@ -91,8 +92,15 @@ def main():
             continue
         rows = g.parse_listing(html)
         if not rows:
-            g.log("Archive ke saare page ho gaye - purana kaam pura!")
-            break
+            if page > 1100:
+                g.log("Archive ke saare page ho gaye - purana kaam pura!")
+                break
+            empty_hits += 1
+            g.log(f"Page {page} khaali aaya (sarkari site ki gadbad ho sakti hai) - "
+                  f"5 minute ruk ke phir try karega. (khaali: {empty_hits} baar)")
+            time.sleep(300)
+            continue
+        empty_hits = 0
         todo = [r for r in rows if r["file"] not in known]
         if not todo:
             page += 1
