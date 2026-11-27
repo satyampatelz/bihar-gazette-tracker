@@ -145,10 +145,12 @@ def _sort_key(g):
     return (g["date"], int(g["number"]) if g["number"].isdigit() else 0)
 
 
-def merge_save_data(new_entries):
+def merge_save_data(new_entries, official_total=None):
     """Merge {file: entry} into the data file as it exists on disk NOW.
     The new-Gazette checker and the archive runner both write this file;
-    merging at save time means neither can erase the other's work."""
+    merging at save time means neither can erase the other's work.
+    Also refreshes data.js at the project root - that is the file the
+    public website reads, so pushing it updates the site."""
     try:
         data = json.load(open(DATA_FILE))
     except Exception:
@@ -156,7 +158,38 @@ def merge_save_data(new_entries):
     by_file = {g["file"]: g for g in data["gazettes"]}
     by_file.update(new_entries)
     data["gazettes"] = sorted(by_file.values(), key=_sort_key, reverse=True)
+    data["last_checked"] = datetime.now(IST).strftime("%d %b %Y")
+    if official_total:
+        data["official_total"] = official_total
     json.dump(data, open(DATA_FILE, "w"), ensure_ascii=False, indent=1)
+    with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as f:
+        f.write("var DATA = " + json.dumps(data, ensure_ascii=False) + ";\n")
+
+
+def git_push(files, message):
+    """Commit and push the given project-relative files, if this folder
+    is a git clone. On the laptop the first push may open a browser
+    GitHub login (one time only). Any failure is logged, never fatal -
+    the next push carries everything."""
+    if not os.path.isdir(os.path.join(ROOT, ".git")):
+        return
+    def run(*args, timeout=120):
+        return subprocess.run(["git", "-C", ROOT, *args],
+                              capture_output=True, text=True, timeout=timeout)
+    try:
+        if not run("config", "user.email").stdout.strip():
+            run("config", "user.name", "satyampatelz")
+            run("config", "user.email", "satyampatelz@users.noreply.github.com")
+        run("add", "--", *files)
+        if run("commit", "-q", "-m", message).returncode != 0:
+            return  # nothing to commit
+        p = run("push", "-q", "origin", "main")
+        if p.returncode == 0:
+            log("GitHub pe bhej diya - website 1-2 minute me update ho jayegi.")
+        else:
+            log(f"GitHub push nahi hua ({p.stderr.strip()[:100]}); agli baar phir try hoga.")
+    except Exception as e:
+        log(f"GitHub push fail ({e}); data yahi safe hai, agli baar try hoga.")
 
 
 def merge_save_state(state, known, page=None):
@@ -283,6 +316,8 @@ def main():
     if not rows:
         log("Listing page read, but no Gazette rows found - site may have changed.")
         return
+    _m = re.search(r"(\d[\d,]*)\s+Published Gazettes", html)
+    official_total = _m.group(1) if _m else None
     log(f"Site par abhi {len(rows)} Gazette dikhe; sabse naye: " +
         ", ".join(r["number"] for r in rows[:3]))
 
@@ -320,8 +355,11 @@ def main():
         log(f"Summary taiyaar ({model}) - Gazette {r['number']} site data me jud gaya.")
 
     if added:
-        merge_save_data(added)
+        merge_save_data(added, official_total=official_total)
     merge_save_state(state, known)
+    if added:
+        git_push(["data/site_data_v2.json", "data.js", "robot/state.json"],
+                 "New Gazette: " + ", ".join(e["number"] for e in added.values()))
     log("Ho gaya.")
 
 

@@ -1,3 +1,7 @@
+pdfs/*
+!pdfs/.gitkeep
+text/*
+!text/.gitkeep
 __pycache__/
 robot/pending/
 *.pyc

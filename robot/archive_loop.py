@@ -133,6 +133,8 @@ def main():
             time.sleep(5)
         if quota_over:
             save_all(state, by_file, page)
+            g.git_push(["data/site_data_v2.json", "data.js", "robot/state.json"],
+                       f"Archive: up to page {page}")
             time.sleep(1800)  # check again in 30 min; a new day resets the limit
             state = g.load_state()
             known = set(state["known_files"])
@@ -142,6 +144,8 @@ def main():
         merged = g.merge_save_state(state, known, page=page)
         state.clear()
         state.update(merged)
+        g.git_push(["data/site_data_v2.json", "data.js", "robot/state.json"],
+                   f"Archive: page {page - 1} done")
         time.sleep(10)
 
 

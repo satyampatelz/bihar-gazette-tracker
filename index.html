@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="icon" href="data:," />
+    <title>Bihar Gazette Tracker — बिहार राजपत्र निगरानी</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+      :root{
+        color-scheme: light dark;
+        --sans:"Noto Sans Devanagari",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+        --r-card:14px; --r-panel:14px; --r-btn:10px;
+        --fs-gnum:1.4375rem; --fs-h2:1.3125rem; --fs-dept:.9375rem;
+        --fs-hi:1.09375rem; --fs-en:.96875rem; --fs-only:1rem;
+        --fs-meta:.84375rem; --fs-notif:.875rem; --fs-eff:.8125rem; --fs-btn:.875rem; --fs-badge:.6875rem;
+        --navy:#13264e; --navy-deep:#081430; --gold:#a97e12; --gold-bright:#c9a227;
+        --gold-soft:#e6c65c; --gold-pale:#f3e3ac;
+        --gold-grad:linear-gradient(90deg,#a07d14 0%,#c9a227 50%,#a07d14 100%);
+        --btn-grad:linear-gradient(180deg,#1b3468 0%,#13264e 100%);
+        --ink:#182136; --muted:#414e68; --card:#fffdf4; --card-line:#ddcda1;
+        --panel:#fffdf4; --field:#ffffff; --field-line:#c8bb9c;
+        --badge-ord:#1e5631; --badge-eo:#7c1d1d;
+        --btn-solid:#13264e; --btn-solid-ink:#f7efdb;
+        --card-bg:linear-gradient(180deg,#fffefa 0%,#fffcf3 55%,#fdf8ea 100%);
+        --panel-bg:linear-gradient(180deg,#fffefa 0%,#fdfaf0 100%);
+        --card-edge:#bfa05a;
+        --band-grad:linear-gradient(118deg,#0a1a3a 0%, #16305e 52%, #1f427a 100%);
+        --shadow:0 1px 2px rgba(2,8,24,.35), 0 6px 16px rgba(2,8,24,.32), 0 22px 40px -12px rgba(2,8,24,.55);
+        --shadow-lift:0 2px 4px rgba(2,8,24,.4), 0 10px 24px rgba(2,8,24,.38), 0 28px 48px -14px rgba(2,8,24,.6);
+        --page-bg:
+          radial-gradient(1150px 520px at 85% -5%, rgba(201,162,39,.30), transparent 62%),
+          radial-gradient(950px 500px at -10% 22%, rgba(38,110,140,.38), transparent 62%),
+          radial-gradient(900px 620px at 50% 118%, rgba(201,162,39,.16), transparent 60%),
+          linear-gradient(168deg,#132c56 0%, #0c1e3e 46%, #081430 100%);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --ink:#f2ecda; --muted:#aebbd2; --card:#122340; --card-line:#31497a;
+          --card-edge:#3d5c96;
+          --band-grad:linear-gradient(118deg,#081226 0%, #122a52 55%, #183763 100%);
+          --panel:#0e1d38; --field:#0a1730; --field-line:#3a5a8f;
+          --badge-ord:#2e7d4f; --badge-eo:#a33333;
+          --btn-solid:#c9a227; --btn-solid-ink:#131f38;
+          --btn-grad:linear-gradient(180deg,#d9b83e 0%,#c9a227 100%);
+          --card-bg:linear-gradient(180deg,#14294d 0%,#122340 60%,#11213c 100%);
+          --panel-bg:linear-gradient(180deg,#14294d 0%,#122340 60%,#11213c 100%);
+          --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 16px rgba(0,0,0,.3), 0 18px 36px -12px rgba(0,0,0,.45);
+          --shadow-lift:0 2px 4px rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.38), 0 26px 46px -14px rgba(0,0,0,.5);
+          --page-bg:
+            radial-gradient(1150px 540px at 85% -5%, rgba(201,162,39,.20), transparent 62%),
+            radial-gradient(950px 520px at -10% 25%, rgba(26,116,138,.18), transparent 62%),
+            radial-gradient(850px 620px at 50% 115%, rgba(96,44,116,.16), transparent 60%),
+            linear-gradient(168deg,#0a1730 0%, #0d2148 48%, #070f22 100%);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--page-bg); background-attachment:fixed;
+        color:var(--ink);
+        font-family:var(--sans);
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+        text-rendering:optimizeLegibility;
+      }
+      button, select, input{ min-height:2.75rem; font:inherit; }
+
+      /* ---------- Hero ---------- */
+      .hero{ margin:0; padding:0; }
+      .hero img{
+        display:block; width:100%; height:auto;
+        box-shadow:0 14px 34px rgba(6,16,38,.4);
+        border-bottom:3px solid rgba(201,162,39,.7);
+      }
+      .statsbar{
+        max-width:1060px; margin:14px auto 0; padding:0 14px;
+      }
+      .statsbar .inner{
+        background:linear-gradient(118deg,#0a1a3a 0%, #16305e 52%, #1e4076 100%);
+        color:#f5efdb; border:1px solid rgba(230,198,92,.6); border-radius:var(--r-panel);
+        padding:12px 16px; display:flex; flex-wrap:wrap; gap:4px 22px; align-items:center;
+        box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.14);
+        font-size:var(--fs-notif); letter-spacing:normal;
+      }
+      .statsbar b{ color:#f0d478; font-weight:700; letter-spacing:normal; }
+      .statsbar .sep{ opacity:.45; }
+      @media (prefers-color-scheme: dark){
+        .statsbar .inner{ background:linear-gradient(118deg,#081226,#122a52 55%,#183763); }
+      }
+
+      main{ max-width:1060px; margin:0 auto; padding:18px 14px 10px; }
+
+      /* ---------- Filter panel ---------- */
+      .panel{
+        background:var(--panel-bg); border:1px solid var(--card-edge); border-radius:var(--r-panel);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.55), var(--shadow); padding:18px; margin-top:28px;
+      }
+      .panel h2{
+        margin:0 0 4px; font-size:var(--fs-h2); color:var(--navy);
+        font-family:var(--sans); font-weight:700; letter-spacing:normal;
+      }
+      @media (prefers-color-scheme: dark){ .panel h2{ color:#ecc95c; } }
+      .panel .sub{ margin:0 0 14px; color:var(--muted); font-size:var(--fs-dept); }
+      .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; }
+      .grid .full{ grid-column:1 / -1; }
+      @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+      label.flabel{ display:block; font-size:var(--fs-eff); font-weight:600; color:var(--muted); margin-bottom:5px; letter-spacing:normal; }
+      .field{
+        width:100%; padding:9px 12px; border-radius:9px; border:1.5px solid var(--field-line);
+        background:var(--field); color:var(--ink);
+        transition:border-color .15s ease, box-shadow .15s ease;
+      }
+      .field:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,39,.28); }
+      .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+      .btn{
+        border-radius:9px; padding:10px 20px; cursor:pointer; font-weight:600;
+        border:1.5px solid transparent; text-decoration:none; display:inline-flex;
+        align-items:center; justify-content:center; gap:8px; text-align:center;
+        transition:box-shadow .15s ease, background-color .15s ease, transform .1s ease;
+      }
+      .btn-apply{
+        background:var(--btn-grad); color:var(--btn-solid-ink);
+        box-shadow:0 3px 10px -3px rgba(19,38,78,.3), inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .btn-apply:hover{ filter:brightness(1.07); box-shadow:0 5px 14px -3px rgba(19,38,78,.36), inset 0 1px 0 rgba(255,255,255,.14); }
+      .btn-reset{ background:transparent; color:var(--ink); border-color:var(--field-line); }
+      .btn-reset:hover{ background:rgba(201,162,39,.10); }
+      .btn:active{ transform:translateY(1px); }
+
+      /* ---------- Result meta ---------- */
+      .meta{
+        display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
+        gap:4px 14px; margin:22px 2px 14px; padding-bottom:10px;
+        border-bottom:2px solid rgba(201,162,39,.55);
+      }
+      .meta h2{
+        margin:0; font-size:var(--fs-h2); font-family:var(--sans); color:#f5efdb;
+        font-weight:700; letter-spacing:normal;
+      }
+      .meta .count{ color:#b9c6dc; font-size:var(--fs-meta); }
+
+      /* ---------- Gazette cards ---------- */
+      .card{
+        background:var(--card-bg); border:1px solid var(--card-edge); border-radius:var(--r-card);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.55), var(--shadow);
+        padding:16px; margin-bottom:16px; overflow:hidden;
+        position:relative; display:flex; flex-direction:column;
+        transition:box-shadow .25s ease, transform .25s ease;
+      }
+      @media (hover:hover){
+        .card:hover{ box-shadow:inset 0 1px 0 rgba(255,255,255,.55), var(--shadow-lift); transform:translateY(-1px); }
+      }
+      .card-top{
+        display:flex; flex-wrap:nowrap; align-items:center; gap:var(--sp-2);
+        margin:-16px -16px 0; padding:11px 16px; min-height:56px;
+        background:var(--band-grad); border-bottom:3px solid var(--gold-bright);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .gnum{
+        font-family:var(--sans); font-weight:700; font-size:clamp(1.25rem, 5.6vw, var(--fs-gnum));
+        margin:0; letter-spacing:normal; line-height:1.3; white-space:nowrap; min-width:0;
+      }
+      .gnum-label{ color:#f5efdb; }
+      .gnum-num{ color:#f0d478; }
+      .badge{
+        font-size:var(--fs-badge); font-weight:700; color:#fff; border-radius:999px;
+        padding:5px 10px; white-space:nowrap; letter-spacing:.04em; font-family:var(--sans);
+        margin-left:auto; flex:0 0 auto;
+        border:1px solid rgba(240,212,120,.8);
+        box-shadow:0 2px 6px rgba(2,8,24,.35), inset 0 1px 0 rgba(255,255,255,.22);
+      }
+      .badge.ord{ background:linear-gradient(180deg,#256b3c 0%,#1e5631 100%); }
+      .badge.eo{ background:linear-gradient(180deg,#8a2424 0%,#7c1d1d 100%); }
+      .card-meta{ color:#3f4a5a; font-size:var(--fs-meta); margin-top:var(--sp-2); display:flex; flex-wrap:wrap; align-items:baseline; gap:2px var(--sp-3); line-height:1.5; min-height:calc(var(--fs-meta) * 1.5); }
+      .card-meta .age{ color:#8a6508; font-weight:600; }
+      @media (prefers-color-scheme: dark){
+        .card-meta{ color:#aebbd2; }
+        .card-meta .age{ color:#ecc95c; }
+      }
+      .dept{ margin-top:var(--sp-1); font-weight:600; font-size:var(--fs-dept); line-height:1.5; min-height:calc(var(--fs-dept) * 1.5); color:#1b2a52; }
+      .dept .dept-hi{ color:#1b2a52; font-weight:500; }
+      .dept-none{ color:#3f4a5a; font-weight:500; }
+      @media (prefers-color-scheme: dark){
+        .dept, .dept .dept-hi{ color:#a9bfe9; }
+        .dept-none{ color:#aebbd2; }
+      }
+      .headline{
+        font-family:var(--sans);
+        margin:var(--sp-2) 0 0; color:var(--ink);
+        min-height:3.25rem; display:flex; flex-direction:column; justify-content:flex-start;
+      }
+      .headline .hl-hi, .headline .hl-en, .headline .hl-only{
+        display:block;
+      }
+      .headline .hl-hi{
+        font-size:var(--fs-hi); font-weight:700; line-height:1.5; letter-spacing:normal;
+        color:#8b1e1e;
+      }
+      .headline .hl-en{
+        font-size:var(--fs-en); font-weight:400; line-height:1.5; letter-spacing:normal;
+        color:#1b2a52; margin-top:var(--sp-1);
+      }
+      .headline .hl-only{
+        font-size:var(--fs-only); font-weight:600; line-height:1.5; letter-spacing:normal;
+        color:#1b2a52;
+      }
+      .headline .hl-none{
+        font-size:var(--fs-en); font-weight:500; color:#3f4a5a;
+      }
+      @media (prefers-color-scheme: dark){
+        .headline .hl-hi{ color:#e89a9a; }
+        .headline .hl-en, .headline .hl-only{ color:#a9bfe9; }
+        .headline .hl-none{ color:#aebbd2; }
+      }
+      .sum-block{ margin-top:12px; }
+      .sum-label{
+        display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:normal;
+        color:var(--gold); text-transform:uppercase; margin-bottom:4px;
+      }
+      @media (prefers-color-scheme: dark){ .sum-label{ color:#ecc95c; } }
+      .sum-block p{ margin:0 0 9px; }
+      .sum-block p:last-child{ margin-bottom:0; }
+      .sum-en{ color:var(--ink); }
+      .downloads{
+        display:flex; flex-wrap:nowrap; gap:var(--sp-2); margin-top:var(--sp-4);
+        padding-top:var(--sp-3); border-top:1px solid var(--card-line);
+      }
+      .dl-btn{
+        flex:1 1 0; min-width:0; border-radius:var(--r-btn); padding:8px 6px; cursor:pointer; min-height:2.75rem;
+        font-weight:600; font-size:var(--fs-btn); line-height:1.25; letter-spacing:normal; font-family:var(--sans);
+        border:1.5px solid var(--gold);
+        background:transparent; color:var(--ink); text-decoration:none;
+        display:inline-flex; align-items:center; justify-content:center; gap:5px; text-align:center;
+        transition:box-shadow .18s ease, background-color .18s ease, filter .18s ease, transform .1s ease;
+      }
+      .dl-btn:hover{ box-shadow:0 6px 14px -2px rgba(19,38,78,.18); }
+      .dl-btn:active{ transform:translateY(1px); }
+      .dl-btn.orig{
+        background:var(--btn-grad); color:var(--btn-solid-ink); border-color:rgba(169,126,18,.65);
+        box-shadow:0 3px 8px -2px rgba(19,38,78,.3), inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .dl-btn.orig:hover{ filter:brightness(1.07); box-shadow:0 5px 12px -2px rgba(19,38,78,.36), inset 0 1px 0 rgba(255,255,255,.14); }
+      .dl-btn[disabled]{ opacity:.5; cursor:not-allowed; border-style:dashed; }
+      .dl-btn[disabled]:hover{ box-shadow:none; }
+      .dl-btn[disabled]:active{ transform:none; }
+      .dl-btn svg{ flex:0 0 auto; }
+      @media (max-width:480px){
+        .dl-btn{ font-size:.84375rem; padding:8px 3px; gap:4px; }
+        .dl-btn svg{ width:14px; height:14px; }
+      }
+
+      /* ---------- Headline meta lines, in-force ---------- */
+      .notif-line{ margin:var(--sp-2) 0 0; padding-top:var(--sp-2); border-top:1px solid var(--card-line); font-size:var(--fs-notif); line-height:1.5; min-height:calc(var(--fs-notif)*1.5 + var(--sp-2) + 1px); }
+      .notif-label{ color:#8a6508; font-weight:600; }
+      .notif-detail{ color:#3f4a5a; }
+      @media (prefers-color-scheme: dark){
+        .notif-label{ color:#ecc95c; }
+        .notif-detail{ color:#aebbd2; }
+      }
+      .eff-line{
+        margin-top:var(--sp-2); padding:6px 10px; border-radius:6px; font-size:var(--fs-eff); line-height:1.4; min-height:2rem; display:flex; align-items:center;
+        font-weight:600; letter-spacing:normal; color:#166534;
+        background:linear-gradient(180deg, rgba(44,122,70,.12), rgba(30,86,49,.07));
+        border:1px solid rgba(30,86,49,.4);
+      }
+      @media (prefers-color-scheme: dark){
+        .eff-line{ background:rgba(46,125,79,.16); border-color:rgba(46,125,79,.5); color:#8fd6a8; }
+      }
+      .eff-line.unconfirmed{
+        color:#92400e;
+        background:linear-gradient(180deg, rgba(230,198,92,.16), rgba(184,134,11,.08));
+        border:1px solid rgba(169,126,18,.55);
+        border-style:dashed;
+      }
+      @media (prefers-color-scheme: dark){
+        .eff-line.unconfirmed{ background:rgba(201,162,39,.13); border-color:rgba(201,162,39,.55); color:#eec27f; }
+      }
+      .eff-line.pending{
+        color:#3f4a5a;
+        background:linear-gradient(180deg, rgba(63,74,90,.09), rgba(63,74,90,.05));
+        border:1px solid rgba(63,74,90,.35);
+      }
+      @media (prefers-color-scheme: dark){
+        .eff-line.pending{ background:rgba(174,187,210,.10); border-color:rgba(174,187,210,.35); color:#aebbd2; }
+      }
+      .more-wrap{ text-align:center; margin:8px 0 4px; }
+      .btn-more{
+        background:linear-gradient(180deg,#dcba4e 0%,#c9a227 100%); color:#13264e;
+        border:1px solid #8a6508;
+        border-radius:var(--r-btn); padding:12px 36px; font-weight:700; cursor:pointer;
+        box-shadow:0 6px 16px -6px rgba(2,8,24,.55), inset 0 1px 0 rgba(255,255,255,.35);
+        font-size:.9375rem; letter-spacing:normal; font-family:var(--sans);
+        transition:box-shadow .2s ease, filter .2s ease, transform .1s ease;
+      }
+      .btn-more:hover{ filter:brightness(1.07); box-shadow:0 9px 20px -6px rgba(2,8,24,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+      .btn-more:active{ transform:translateY(1px); }
+      .empty{
+        display:none; text-align:center; padding:34px 18px; color:var(--muted);
+        background:var(--card); border:1px dashed var(--card-line); border-radius:var(--r-panel);
+      }
+      .toast{
+        display:none; margin:0 0 14px; padding:11px 14px; border-radius:9px;
+        background:#7c1d1d; color:#fff; font-weight:600;
+      }
+
+      /* ---------- Summary view buttons & reading modal ---------- */
+      .dl-btn.view-btn{
+        background:linear-gradient(180deg,#f6e7ba 0%,#ecd28a 100%);
+        color:#13264e; border-color:#a97e12;
+        box-shadow:0 2px 6px -2px rgba(19,38,78,.25), inset 0 1px 0 rgba(255,255,255,.5);
+      }
+      .dl-btn.view-btn:hover{
+        background:linear-gradient(180deg,#f9edc6 0%,#f0d894 100%);
+        box-shadow:0 5px 12px -2px rgba(19,38,78,.3), inset 0 1px 0 rgba(255,255,255,.5);
+      }
+      @media (prefers-color-scheme: dark){
+        .dl-btn.view-btn{ background:linear-gradient(180deg,#e8cf8e 0%,#d3af4e 100%); }
+        .dl-btn.view-btn:hover{ background:linear-gradient(180deg,#efd79c 0%,#dcba5c 100%); }
+      }
+      body.modal-open{ overflow:hidden; }
+      .modal-overlay{
+        position:fixed; inset:0; z-index:60; background:rgba(8,17,36,.64);
+        display:flex; align-items:flex-end; justify-content:center;
+      }
+      .modal-overlay[hidden]{ display:none; }
+      .modal-box{
+        background:var(--card); color:var(--ink); width:100%; max-width:760px;
+        max-height:92vh; max-height:92dvh; display:flex; flex-direction:column;
+        border:1px solid var(--card-edge);
+        border-radius:var(--r-card) var(--r-card) 0 0; box-shadow:var(--shadow-lift); overflow:hidden;
+      }
+      @media (min-width:640px){
+        .modal-overlay{ align-items:center; padding:24px; }
+        .modal-box{ border-radius:var(--r-card); }
+      }
+      .modal-head{
+        display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+        padding:16px 20px 14px;
+        background:var(--band-grad); border-bottom:3px solid var(--gold-bright);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .modal-head h3{
+        margin:0; font-family:var(--sans); font-weight:700;
+        font-size:1.125rem; color:#f5efdb; line-height:1.45; letter-spacing:normal;
+      }
+      .modal-sub{ margin:4px 0 0; color:#b9c6dc; font-size:.9rem; }
+      .modal-close{
+        flex:0 0 auto; width:2.75rem; height:2.75rem; min-height:2.75rem; border-radius:50%;
+        border:1.5px solid rgba(240,212,120,.7); background:rgba(255,255,255,.06); color:#f5efdb;
+        font-size:1.05rem; cursor:pointer; line-height:1;
+      }
+      .modal-body{ padding:16px 20px 8px; overflow-y:auto; }
+      .modal-body .sum-title{
+        font-family:var(--sans); font-weight:700;
+        font-size:var(--fs-hi); line-height:1.5; margin-bottom:12px;
+      }
+      .modal-body .sum-title.st-hi{ color:#8b1e1e; }
+      .modal-body .sum-title.st-en{ color:#1b2a52; }
+      @media (prefers-color-scheme: dark){
+        .modal-body .sum-title.st-hi{ color:#e89a9a; }
+        .modal-body .sum-title.st-en{ color:#a9bfe9; }
+      }
+      .modal-body p{ margin:0 0 12px; font-size:.9375rem; line-height:1.65; }
+      .modal-foot{
+        display:flex; flex-wrap:wrap; gap:10px; padding:14px 20px 18px;
+        border-top:1px solid var(--card-line);
+      }
+      .modal-foot .btn{ flex:1 1 170px; }
+
+      footer{
+        max-width:1060px; margin:24px auto 0; padding:20px 18px 32px;
+        color:#b9c6dc; font-size:.8125rem; text-align:center;
+        border-top:1px solid rgba(201,162,39,.4);
+      }
+      footer a{ color:#e6c65c; font-weight:600; }
+
+      /* ---------- Premium finishing touches ---------- */
+      ::selection{ background:rgba(201,162,39,.38); }
+      html{ scrollbar-color:#7d8ca6 transparent; }
+      ::-webkit-scrollbar{ width:10px; }
+      ::-webkit-scrollbar-track{ background:transparent; }
+      ::-webkit-scrollbar-thumb{
+        background:linear-gradient(180deg,#33507e,#1d3a6e);
+        border-radius:6px; border:2px solid transparent; background-clip:padding-box;
+      }
+      :focus-visible{ outline:2px solid var(--gold-bright); outline-offset:2px; }
+      .modal-close{ transition:border-color .15s ease, background-color .15s ease; }
+      .modal-close:hover{ border-color:var(--gold); background:rgba(201,162,39,.12); }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <img src="assets/header.jpg" alt="बिहार राजपत्र निगरानी — Bihar Gazette Tracker: बिहार के मानचित्र में उसकी संस्कृति, इतिहास और प्रसिद्ध स्थानों की झलक" />
+    </header>
+
+    <div class="statsbar">
+      <div class="inner">
+        <span><b id="statTotal">20,888</b> Gazettes published since <b>24 Sep 2008</b></span>
+        <span class="sep">•</span>
+        <span>आख़िरी जाँच / Last checked: <b id="statChecked">28 Nov 2026</b></span>
+        <span class="sep">•</span>
+        <span>Data: Official eGazette Bihar</span>
+      </div>
+    </div>
+
+    <main>
+      <div class="meta">
+        <h2>नवीनतम गजट · Latest Gazettes</h2>
+        <span class="count" id="resultCount"></span>
+      </div>
+
+      <div class="toast" id="toast" role="alert"></div>
+      <div id="list"></div>
+      <div class="empty" id="emptyBox">
+        <p style="margin:0 0 6px; font-weight:700; font-size:1.05rem;">कोई Gazette नहीं मिला</p>
+        <p style="margin:0;">No Gazette matches these filters. Reset करके फिर कोशिश करें।</p>
+      </div>
+      <div class="more-wrap">
+        <button class="btn-more" id="moreBtn" type="button">View More · और देखें (10)</button>
+      </div>
+
+      <section class="panel" aria-label="Search and filters">
+        <h2>खोजें और छाँटें · Search &amp; Filters</h2>
+        <p class="sub">Keyword, Gazette number, विभाग, type या date से कोई भी Gazette खोजें।</p>
+        <form id="filterForm">
+          <div class="grid">
+            <div class="full">
+              <label class="flabel" for="fKeyword">Keyword Search · शब्द से खोजें</label>
+              <input class="field" id="fKeyword" type="search" placeholder="e.g. Drug Inspector, भूमि, NHAI, posting…" autocomplete="off" />
+            </div>
+            <div>
+              <label class="flabel" for="fNumber">Gazette Number · गजट संख्या</label>
+              <input class="field" id="fNumber" type="text" inputmode="numeric" placeholder="e.g. 1453" autocomplete="off" />
+            </div>
+            <div>
+              <label class="flabel" for="fType">Type · प्रकार</label>
+              <select class="field" id="fType">
+                <option value="">All Types · सभी</option>
+                <option value="Ordinary">Ordinary</option>
+                <option value="Extra Ordinary">Extra Ordinary</option>
+              </select>
+            </div>
+            <div class="full">
+              <label class="flabel" for="fDept">Department · विभाग</label>
+              <select class="field" id="fDept">
+                <option value="">All Departments · सभी विभाग</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel" for="fFrom">From Date · इस तारीख़ से</label>
+              <input class="field" id="fFrom" type="date" />
+            </div>
+            <div>
+              <label class="flabel" for="fTo">To Date · इस तारीख़ तक</label>
+              <input class="field" id="fTo" type="date" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-apply">Apply Filters · छाँटें</button>
+            <button type="button" class="btn btn-reset" id="resetBtn">Reset · साफ़ करें</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="sumModal" hidden role="dialog" aria-modal="true" aria-labelledby="sumModalTitle">
+      <div class="modal-box">
+        <div class="modal-head">
+          <div>
+            <h3 id="sumModalTitle"></h3>
+            <p class="modal-sub" id="sumModalSub"></p>
+          </div>
+          <button type="button" class="modal-close" id="sumModalClose" aria-label="Close · बंद करें">✕</button>
+        </div>
+        <div class="modal-body" id="sumModalBody"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-apply" id="sumModalPdf">Download PDF · PDF डाउनलोड करें</button>
+          <button type="button" class="btn btn-reset" id="sumModalBack">Back · वापस जाएँ</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p style="margin:0 0 6px;">यह एक स्वतंत्र सहायक वेबसाइट है — यह बिहार सरकार की आधिकारिक वेबसाइट <b>नहीं</b> है।<br />
+      This is an independent helper site, <b>not</b> an official Government of Bihar website.</p>
+      <p style="margin:0;">Source: <a href="https://egazette.bihar.gov.in/GazettePrinting/" target="_blank" rel="noopener">Official eGazette Bihar — egazette.bihar.gov.in</a> · Data fetched 27 Nov 2026</p>
+    </footer>
+
+    <script>
+      
+      var PDF_BASE = DATA.pdf_base;
+      var ALL = (DATA.gazettes || []).slice().sort(function(a, b){
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return (parseInt(b.number, 10) || 0) - (parseInt(a.number, 10) || 0);
+      });
+      var PAGE = 10;
+      var filtered = ALL.slice();
+      var shown = PAGE;
+
+      var listEl = document.getElementById('list');
+      var moreBtn = document.getElementById('moreBtn');
+      var countEl = document.getElementById('resultCount');
+      var emptyBox = document.getElementById('emptyBox');
+      var toastEl = document.getElementById('toast');
+
+      function esc(s){
+        return String(s == null ? '' : s)
+          .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/"/g,'&quot;');
+      }
+
+      function relAge(iso){
+        var d = new Date(iso + 'T00:00:00');
+        var now = new Date();
+        var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var days = Math.round((b - a) / 86400000);
+        if (days <= 0) return 'Today · आज';
+        if (days === 1) return '1 day ago · 1 दिन पहले';
+        if (days < 30) return days + ' days ago · ' + days + ' दिन पहले';
+        var months = Math.floor(days / 30);
+        if (months < 12){
+          return months === 1 ? '1 month ago · 1 महीना पहले' : months + ' months ago · ' + months + ' महीने पहले';
+        }
+        var years = Math.floor(months / 12);
+        return years === 1 ? '1 year ago · 1 साल पहले' : years + ' years ago · ' + years + ' साल पहले';
+      }
+
+      var DL_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
+      var EYE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+      function deptLine(g){
+        var list = g.dept_list || [];
+        if (list.length > 1){
+          return '<div class="dept"><span class="dept-hi">कई विभाग</span> · Multiple Departments</div>';
+        }
+        if (g.department){
+          return '<div class="dept">' + esc(g.department)
+            + (g.department_hi ? ' <span class="dept-hi">· ' + esc(g.department_hi) + '</span>' : '')
+            + '</div>';
+        }
+        if (list.length === 1) return '<div class="dept">' + esc(list[0]) + '</div>';
+        return '<div class="dept dept-none">विभाग की जानकारी नहीं · Department not listed</div>';
+      }
+
+      function headlineBlock(g){
+        var ns = g.notifications || [];
+        var ready = g.summary_status === 'ready';
+        var head = '';
+        if (ready){
+          var en = (ns.length && ns[0].subject) ? ns[0].subject : (g.title_en || '');
+          if (g.title_hi) head += '<span class="hl-hi" title="' + esc(g.title_hi) + '">' + esc(g.title_hi) + '</span>';
+          if (en) head += '<span class="hl-en" title="' + esc(en) + '">' + esc(en) + '</span>';
+        } else if (ns.length && ns[0].subject){
+          head = '<span class="hl-only" title="' + esc(ns[0].subject) + '">' + esc(ns[0].subject) + '</span>';
+        }
+        if (!head) head = '<span class="hl-only hl-none">विषय अभी दर्ज नहीं · Subject not yet listed</span>';
+        return '<h4 class="headline">' + head + '</h4>';
+      }
+
+      var NOTIF_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      function fmtNotifDate(d){
+        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || '');
+        if (!m) return d || '';
+        return parseInt(m[2], 10) + ' ' + NOTIF_MONTHS[parseInt(m[1], 10) - 1] + ' ' + m[3];
+      }
+
+      function notifLine(g){
+        var ns = g.notifications || [];
+        var detail;
+        if (ns.length === 1 && ns[0].notif_no){
+          detail = 'No. ' + esc(ns[0].notif_no)
+            + (ns[0].date ? ' · ' + esc(fmtNotifDate(ns[0].date)) : '');
+        } else if (ns.length > 1){
+          detail = 'कुल ' + ns.length + ' · Total ' + ns.length + ' in this Gazette';
+        } else {
+          detail = 'अभी registry में नहीं · Not yet listed';
+        }
+        return '<p class="notif-line"><span class="notif-label">अधिसूचना · Notification:</span> <span class="notif-detail">' + detail + '</span></p>';
+      }
+
+      function cardHTML(g, idx){
+        var ready = g.summary_status === 'ready';
+        var typeBadge = g.type === 'Extra Ordinary'
+          ? '<span class="badge eo">' + esc(g.type.toUpperCase()) + '</span>'
+          : '<span class="badge ord">' + esc(g.type.toUpperCase()) + '</span>';
+        var h = '';
+        h += '<article class="card">';
+        h += '<div class="card-top"><h3 class="gnum"><span class="gnum-label">Gazette No.</span> <span class="gnum-num">' + esc(g.number) + '</span></h3>' + typeBadge + '</div>';
+        h += '<div class="card-meta">'
+           + '<span>📅 ' + esc(g.date_display) + '</span>'
+           + '<span class="age">' + esc(relAge(g.date)) + '</span>'
+           + '<span>' + esc(g.pages) + (g.pages === 1 ? ' page' : ' pages') + ' · पृष्ठ</span>'
+           + '</div>';
+        h += deptLine(g);
+        h += headlineBlock(g);
+        h += notifLine(g);
+        if (ready){
+          if (g.effective_en || g.effective_hi){
+            var effEn = g.effective_en || '';
+            var confirmed = /^In force:/.test(effEn) || /^Approved/.test(effEn) || /constituted by this order/.test(effEn);
+            if (/awaited|not confirmed|no separate in-force date/i.test(effEn)) confirmed = false;
+            var parts = [];
+            if (g.effective_hi) parts.push(esc(g.effective_hi));
+            if (g.effective_en) parts.push(esc(g.effective_en));
+            h += '<div class="eff-line' + (confirmed ? '' : ' unconfirmed') + '">' + parts.join(' · ') + '</div>';
+          }
+        } else {
+          h += '<div class="eff-line pending">सारांश बन रहा है · Summary is being prepared</div>';
+        }
+        h += '<div class="downloads">';
+        if (ready){
+          h += '<button type="button" class="dl-btn view-btn" data-view="hi" data-idx="' + idx + '" aria-label="View Hindi Summary · हिंदी सारांश देखें">' + EYE_ICON + 'Hindi Summary</button>';
+          h += '<button type="button" class="dl-btn view-btn" data-view="en" data-idx="' + idx + '" aria-label="View English Summary">' + EYE_ICON + 'English Summary</button>';
+        } else {
+          h += '<button type="button" class="dl-btn view-btn" disabled title="Summary is being prepared · सारांश बन रहा है">' + EYE_ICON + 'Hindi Summary</button>';
+          h += '<button type="button" class="dl-btn view-btn" disabled title="Summary is being prepared · सारांश बन रहा है">' + EYE_ICON + 'English Summary</button>';
+        }
+        h += '<a class="dl-btn orig" href="' + esc(PDF_BASE + g.file) + '" target="_blank" rel="noopener" aria-label="Original Gazette (PDF)">' + DL_ICON + 'Original</a>';
+        h += '</div>';
+        h += '</article>';
+        return h;
+      }
+
+      function render(){
+        var slice = filtered.slice(0, shown);
+        listEl.innerHTML = slice.map(function(g){ return cardHTML(g, ALL.indexOf(g)); }).join('');
+        countEl.textContent = filtered.length === 0
+          ? ''
+          : 'Showing ' + slice.length + ' of ' + filtered.length + ' Gazettes · ' + slice.length + ' / ' + filtered.length + ' दिख रहे हैं';
+        emptyBox.style.display = filtered.length === 0 ? 'block' : 'none';
+        moreBtn.style.display = shown < filtered.length ? 'inline-block' : 'none';
+      }
+
+      moreBtn.addEventListener('click', function(){
+        shown += PAGE;
+        render();
+      });
+
+      /* ---------- Filters ---------- */
+      var deptSel = document.getElementById('fDept');
+      (function buildDepts(){
+        var counts = {};
+        ALL.forEach(function(g){
+          (g.dept_list || []).forEach(function(d){ counts[d] = (counts[d] || 0) + 1; });
+        });
+        Object.keys(counts).sort().forEach(function(d){
+          var o = document.createElement('option');
+          o.value = d;
+          o.textContent = d + ' (' + counts[d] + ')';
+          deptSel.appendChild(o);
+        });
+      })();
+
+      function applyFilters(){
+        var kw = document.getElementById('fKeyword').value.trim().toLowerCase();
+        var num = document.getElementById('fNumber').value.trim();
+        var type = document.getElementById('fType').value;
+        var dept = deptSel.value;
+        var from = document.getElementById('fFrom').value;
+        var to = document.getElementById('fTo').value;
+        filtered = ALL.filter(function(g){
+          if (num && String(g.number).indexOf(num) !== 0 && String(g.number) !== num) return false;
+          if (type && g.type !== type) return false;
+          if (dept && (g.dept_list || []).indexOf(dept) === -1) return false;
+          if (from && g.date < from) return false;
+          if (to && g.date > to) return false;
+          if (kw){
+            var notifHay = (g.notifications || []).map(function(n){
+              return (n.subject || '') + ' ' + (n.notif_no || '') + ' ' + (n.dept || '');
+            }).join(' ');
+            var hay = [g.number, g.department || '', g.department_hi || '',
+              (g.dept_list || []).join(' '),
+              g.title_en || '', g.title_hi || '',
+              (g.summary_en || []).join(' '), (g.summary_hi || []).join(' '),
+              notifHay
+            ].join(' ').toLowerCase();
+            if (hay.indexOf(kw) === -1) return false;
+          }
+          return true;
+        });
+        shown = PAGE;
+        render();
+      }
+
+      document.getElementById('filterForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        applyFilters();
+        document.querySelector('.meta').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+      document.getElementById('resetBtn').addEventListener('click', function(){
+        document.getElementById('filterForm').reset();
+        filtered = ALL.slice();
+        shown = PAGE;
+        render();
+      });
+
+      /* ---------- Summary PDF (canvas-rendered so Devanagari shapes correctly) ---------- */
+      function showToast(msg){
+        toastEl.textContent = msg;
+        toastEl.style.display = 'block';
+        setTimeout(function(){ toastEl.style.display = 'none'; }, 5000);
+        toastEl.scrollIntoView({ behavior:'smooth', block:'center' });
+      }
+
+      function wrapLines(ctx, text, maxW){
+        var words = String(text).split(/\s+/).filter(Boolean);
+        var lines = [], cur = '';
+        words.forEach(function(w){
+          var test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; }
+          else cur = test;
+        });
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      async function makeSummaryPdf(g, lang, btn){
+        if (!window.jspdf){ showToast('PDF library load नहीं हुई — internet check करके फिर कोशिश करें।'); return; }
+        var oldText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = 'बन रहा है… Preparing…';
+        try {
+          try {
+            await document.fonts.load('700 40px "Noto Sans Devanagari"');
+            await document.fonts.load('26px "Noto Sans Devanagari"');
+            await document.fonts.load('600 26px "Noto Sans Devanagari"');
+            await document.fonts.ready;
+          } catch(e){}
+
+          var isHi = lang === 'hi';
+          var title = isHi ? g.title_hi : g.title_en;
+          var paras = isHi ? g.summary_hi : g.summary_en;
+          var dept = isHi ? (g.department_hi + ' · ' + g.department) : g.department;
+          var typeTxt = g.type;
+
+          var W = 1190, H = 1684, M = 92, CW = W - 2 * M;
+          var probe = document.createElement('canvas').getContext('2d');
+
+          /* Build the full line list first, then paginate. */
+          var blocks = []; // {text, font, lh, gapAfter, color, align}
+          blocks.push({ text:'Bihar Gazette Tracker', font:'700 44px "Noto Sans Devanagari", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', lh:56, color:'#14264a', gapAfter:2 });
+          blocks.push({ text:'बिहार राजपत्र निगरानी', font:'600 27px "Noto Sans Devanagari"', lh:38, color:'#8a6d1c', gapAfter:14 });
+          blocks.push({ rule:true, gapAfter:20 });
+          blocks.push({ text:(isHi ? 'गजट संख्या · Gazette No. ' : 'Gazette No. ') + g.number, font:'700 34px "Noto Sans Devanagari", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', lh:46, color:'#14264a', gapAfter:8 });
+          blocks.push({ text:title, font:'700 31px "Noto Sans Devanagari", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', lh:44, color:'#1d2536', gapAfter:16 });
+          blocks.push({ text:(isHi ? 'तारीख़ · Date: ' : 'Date: ') + g.date_display, font:'26px "Noto Sans Devanagari"', lh:38, color:'#444c5e', gapAfter:2 });
+          blocks.push({ text:(isHi ? 'प्रकार · Type: ' : 'Type: ') + typeTxt, font:'26px "Noto Sans Devanagari"', lh:38, color:'#444c5e', gapAfter:2 });
+          blocks.push({ text:(isHi ? 'विभाग · Department: ' : 'Department: ') + dept, font:'26px "Noto Sans Devanagari"', lh:38, color:'#444c5e', gapAfter:2 });
+          blocks.push({ text:(isHi ? 'पृष्ठ · Pages: ' : 'Pages: ') + g.pages, font:'26px "Noto Sans Devanagari"', lh:38, color:'#444c5e', gapAfter:18 });
+          blocks.push({ rule:true, gapAfter:20 });
+          blocks.push({ text: isHi ? 'हिंदी सारांश' : 'English Summary', font:'700 29px "Noto Sans Devanagari", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', lh:42, color:'#14264a', gapAfter:10 });
+          paras.forEach(function(p){
+            blocks.push({ text:p, font:'26px "Noto Sans Devanagari"', lh:43, color:'#22293a', gapAfter:16, body:true });
+          });
+
+          var pages = [];
+          var cur = [], y = M + 10;
+          var FOOT = 74;
+          function flush(){ pages.push(cur); cur = []; y = M + 10; }
+          blocks.forEach(function(b){
+            if (b.rule){
+              if (y + 10 + b.gapAfter > H - FOOT) flush();
+              cur.push({ rule:true, y:y }); y += 10 + b.gapAfter; return;
+            }
+            probe.font = b.font;
+            var lines = wrapLines(probe, b.text, CW);
+            lines.forEach(function(ln, i){
+              if (y + b.lh > H - FOOT) flush();
+              cur.push({ text:ln, font:b.font, color:b.color, y:y });
+              y += b.lh;
+              if (i === lines.length - 1) y += b.gapAfter;
+            });
+          });
+          flush();
+
+          var jsPDF = window.jspdf.jsPDF;
+          var doc = new jsPDF({ unit:'mm', format:'a4', compress:true });
+          pages.forEach(function(pageLines, pi){
+            if (pi > 0) doc.addPage();
+            var cv = document.createElement('canvas');
+            cv.width = W; cv.height = H;
+            var ctx = cv.getContext('2d');
+            ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(26, 26, W - 52, H - 52);
+            ctx.textBaseline = 'top';
+            pageLines.forEach(function(item){
+              if (item.rule){
+                ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(M, item.y + 4); ctx.lineTo(W - M, item.y + 4); ctx.stroke();
+                return;
+              }
+              ctx.font = item.font; ctx.fillStyle = item.color;
+              ctx.fillText(item.text, M, item.y);
+            });
+            ctx.font = '22px "Noto Sans Devanagari"'; ctx.fillStyle = '#6a7285';
+            ctx.fillText('Source: Official eGazette Bihar — egazette.bihar.gov.in', M, H - 64);
+            var pg = 'Page ' + (pi + 1) + ' / ' + pages.length;
+            ctx.fillText(pg, W - M - ctx.measureText(pg).width, H - 64);
+            doc.addImage(cv.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+          });
+          doc.save('Gazette-' + g.number + '-' + (isHi ? 'Hindi' : 'English') + '-Summary.pdf');
+        } catch(err){
+          showToast('PDF नहीं बन पाया — फिर से कोशिश करें।');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = oldText;
+        }
+      }
+
+      /* ---------- Summary reading view (modal) ---------- */
+      var sumModal = document.getElementById('sumModal');
+      var sumTitleEl = document.getElementById('sumModalTitle');
+      var sumSubEl = document.getElementById('sumModalSub');
+      var sumBodyEl = document.getElementById('sumModalBody');
+      var sumPdfBtn = document.getElementById('sumModalPdf');
+      var modalG = null, modalLang = 'hi';
+
+      function openSummary(g, lang){
+        modalG = g; modalLang = lang;
+        var isHi = lang === 'hi';
+        sumTitleEl.innerHTML = '<span class="gnum-label">Gazette No.</span> <span class="gnum-num">' + esc(g.number) + '</span>' + esc(isHi ? ' — हिंदी सारांश · Hindi Summary' : ' — English Summary');
+        var sub = g.date_display + ' · ' + g.type;
+        if (g.department) sub += ' · ' + g.department + (g.department_hi ? ' · ' + g.department_hi : '');
+        sumSubEl.textContent = sub;
+        var title = isHi ? g.title_hi : g.title_en;
+        var paras = isHi ? g.summary_hi : g.summary_en;
+        sumBodyEl.innerHTML = '<div class="sum-title ' + (isHi ? 'st-hi' : 'st-en') + '">' + esc(title) + '</div>'
+          + (paras || []).map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('');
+        sumBodyEl.scrollTop = 0;
+        sumModal.hidden = false;
+        document.body.classList.add('modal-open');
+        document.getElementById('sumModalClose').focus();
+      }
+
+      function closeSummary(){
+        sumModal.hidden = true;
+        document.body.classList.remove('modal-open');
+        modalG = null;
+      }
+
+      document.getElementById('sumModalClose').addEventListener('click', closeSummary);
+      document.getElementById('sumModalBack').addEventListener('click', closeSummary);
+      sumModal.addEventListener('click', function(e){ if (e.target === sumModal) closeSummary(); });
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape' && !sumModal.hidden) closeSummary();
+      });
+      sumPdfBtn.addEventListener('click', function(){
+        if (modalG) makeSummaryPdf(modalG, modalLang, sumPdfBtn);
+      });
+
+      listEl.addEventListener('click', function(e){
+        var btn = e.target.closest('[data-view]');
+        if (!btn) return;
+        var g = ALL[parseInt(btn.getAttribute('data-idx'), 10)];
+        if (g) openSummary(g, btn.getAttribute('data-view'));
+      });
+
+      render();
+    </script>
+  <script>
+      if (window.DATA) {
+        if (DATA.official_total) document.getElementById('statTotal').textContent = DATA.official_total;
+        if (DATA.last_checked) document.getElementById('statChecked').textContent = DATA.last_checked;
+      }
+    </script>
+  </body>
+</html><script src="data.js"></script>
+    
