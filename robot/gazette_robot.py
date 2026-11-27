@@ -181,19 +181,21 @@ def git_push(files, message):
             run("config", "user.name", "satyampatelz")
             run("config", "user.email", "satyampatelz@users.noreply.github.com")
         run("add", "--", *files)
-        if run("commit", "-q", "-m", message).returncode != 0:
-            return  # nothing to commit
+        committed = run("commit", "-q", "-m", message).returncode == 0
         # Someone else may have pushed meanwhile (a code fix, or the
-        # other robot window) - catch up first, or the push is rejected
-        # and the data would sit on this machine until the next round.
+        # other robot window) - catch up first, or the push is rejected.
+        # And push even when this call committed nothing: an earlier
+        # failed push may have left commits waiting on this machine.
         rb = run("pull", "--rebase", "origin", "main")
         if rb.returncode != 0:
             run("rebase", "--abort")
-            log("GitHub se naya code milane me dikkat; agli baar phir try hoga.")
+            if committed:
+                log("GitHub se naya code milane me dikkat; agli baar phir try hoga.")
             return
         p = run("push", "-q", "origin", "main")
         if p.returncode == 0:
-            log("GitHub pe bhej diya - website 1-2 minute me update ho jayegi.")
+            if committed:
+                log("GitHub pe bhej diya - website 1-2 minute me update ho jayegi.")
         else:
             log(f"GitHub push nahi hua ({p.stderr.strip()[:100]}); agli baar phir try hoga.")
     except Exception as e:
