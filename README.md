@@ -48,6 +48,22 @@ python robot_loop.py
 Leave the window open. Closing it stops the robot; nothing is lost,
 because the next run catches every Gazette published meanwhile.
 
+## The old Gazettes (archive)
+
+The main robot only watches the newest 20. To add the old Gazettes
+(about 20,000, back to 2008), run the archive runner in a second
+window:
+
+```bash
+cd robot
+python archive_loop.py
+```
+
+It walks the official site's pages from newest to oldest and keeps
+adding summaries until the day's free limit is reached, then resumes
+the next day from the same page (remembered in `state.json`). It uses
+only the two Lite models, so new Gazettes always get first priority.
+
 On Linux, `pdftotext` is used instead of pypdf when available, and the
 key is read from the `GEMINI_API_KEY` environment variable the same way.
 
@@ -55,6 +71,7 @@ key is read from the `GEMINI_API_KEY` environment variable the same way.
 
 - `robot/gazette_robot.py` — one full check + summary run
 - `robot/robot_loop.py` — repeats the check every 2 minutes
+- `robot/archive_loop.py` — backfills the old Gazettes, page by page
 - `robot/state.json` — Gazette files already known + daily model usage
 - `data/site_data_v2.json` — all summaries used by the website
 - `pdfs/`, `text/` — downloaded PDFs and extracted text

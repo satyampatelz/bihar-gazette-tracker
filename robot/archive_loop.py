@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Archive runner for the Bihar Gazette Tracker.
+
+The main robot (robot_loop.py) watches the newest 20 Gazettes. This
+runner walks the official site's older pages, newest to oldest, and
+keeps adding summaries for the old Gazettes - about 20,000 of them
+back to 2008 - until the day's free Gemini limit is reached. It then
+waits and resumes the next day exactly where it stopped (the page
+number is remembered in state.json as archive_next_page).
+
+It uses only the two Lite models, so the best model always stays free
+for brand-new Gazettes. Run it in its own window:
+
+    python archive_loop.py
+
+Closing the window stops it; nothing is lost.
+"""
+import http.cookiejar
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gazette_robot as g
+
+ARCHIVE_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+
+
+def _hidden(html, name):
+    m = re.search(rf'name="{name}"[^>]*value="([^"]*)"', html)
+    return m.group(1) if m else ""
+
+
+def fetch_page(page_no):
+    """One listing page of the official site, via its own pager postback."""
+    cj = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+
+    def open_with_retry(req):
+        last = None
+        for i in range(5):
+            try:
+                return op.open(req, timeout=60).read().decode("utf-8", errors="replace")
+            except Exception as e:  # the official site drops connections often
+                last = e
+                time.sleep(3 * (i + 1))
+        raise RuntimeError(f"page {page_no} nahi khula: {last}")
+
+    first = open_with_retry(urllib.request.Request(
+        g.LIST_URL, headers={"User-Agent": "Mozilla/5.0"}))
+    if page_no == 1:
+        return first
+    body = urllib.parse.urlencode({
+        "__EVENTTARGET": "ctl00$ContentPlaceHolder1$DetailView",
+        "__EVENTARGUMENT": f"Page${page_no}",
+        "__VIEWSTATE": _hidden(first, "__VIEWSTATE"),
+        "__VIEWSTATEGENERATOR": _hidden(first, "__VIEWSTATEGENERATOR"),
+        "__EVENTVALIDATION": _hidden(first, "__EVENTVALIDATION"),
+    }).encode()
+    return open_with_retry(urllib.request.Request(
+        g.LIST_URL, data=body, headers={"User-Agent": "Mozilla/5.0"}))
+
+
+def save_all(state, data, by_file):
+    data["gazettes"] = sorted(
+        by_file.values(),
+        key=lambda x: (x["date"], int(x["number"]) if x["number"].isdigit() else 0),
+        reverse=True)
+    json.dump(data, open(g.DATA_FILE, "w"), ensure_ascii=False, indent=1)
+    g.save_state(state)
+
+
+def main():
+    state = g.load_state()
+    known = set(state["known_files"])
+    page = int(state.get("archive_next_page", 2))
+    data = json.load(open(g.DATA_FILE))
+    by_file = {x["file"]: x for x in data["gazettes"]}
+    g.log(f"Archive shuru: page {page} se, abhi tak {len(known)} Gazette ho gaye hai.")
+
+    while True:
+        try:
+            html = fetch_page(page)
+        except Exception as e:
+            g.log(f"{e} - 5 minute ruk ke phir try karega.")
+            time.sleep(300)
+            continue
+        rows = g.parse_listing(html)
+        if not rows:
+            g.log("Archive ke saare page ho gaye - purana kaam pura!")
+            break
+        todo = [r for r in rows if r["file"] not in known]
+        if not todo:
+            page += 1
+            state["archive_next_page"] = page
+            g.save_state(state)
+            continue
+        quota_over = False
+        for r in todo:
+            try:
+                pdf = g.download_pdf(r["file"])
+                text = g.extract_text(pdf, r["number"])
+            except Exception as e:
+                g.log(f"Gazette {r['number']}: PDF/text fail ({e}); chhod diya.")
+                known.add(r["file"])  # do not get stuck on one broken file
+                continue
+            prompt = g.PROMPT.format(number=r["number"], type=r["type"],
+                                     date=r["date_display"], text=text[:60000])
+            result, model = g.call_gemini(prompt, state, False, models=ARCHIVE_MODELS)
+            if result is None:
+                quota_over = True
+                g.log("Aaj ki free limit khatm - archive yahi ruk gaya, kal yahi se aage badhega.")
+                break
+            by_file[r["file"]] = {
+                "date": r["date"], "date_display": r["date_display"], "file": r["file"],
+                "number": r["number"], "pages": r["pages"], "type": r["type"],
+                "summary_status": "ready",
+                "department": result["department"], "department_hi": result["department_hi"],
+                "title_hi": result["title_hi"], "title_en": result["title_en"],
+                "summary_hi": result["summary_hi"], "summary_en": result["summary_en"],
+                "effective_hi": result["effective_hi"], "effective_en": result["effective_en"],
+                "notifications": [], "dept_list": [result["department"]],
+            }
+            known.add(r["file"])
+            state["known_files"] = sorted(known)
+            save_all(state, data, by_file)
+            g.log(f"Purana Gazette jud gaya: {r['number']} ({r['date_display']}) [{model}] - kul {len(known)}")
+            time.sleep(5)
+        if quota_over:
+            save_all(state, data, by_file)
+            time.sleep(1800)  # check again in 30 min; a new day resets the limit
+            state = g.load_state()
+            known = set(state["known_files"])
+            continue
+        page += 1
+        state["archive_next_page"] = page
+        state["known_files"] = sorted(known)
+        g.save_state(state)
+        time.sleep(10)
+
+
+if __name__ == "__main__":
+    main()

@@ -204,14 +204,15 @@ def _call_one_model(model, prompt, tmp):
         return "error", str(e)[:120]
 
 
-def call_gemini(prompt, state, dry_run):
+def call_gemini(prompt, state, dry_run, models=None):
     """Returns (parsed_json, model_used) or (None, reason)."""
     if dry_run:
         return None, "dry-run"
     usage = usage_today(state)
+    os.makedirs(PENDING_DIR, exist_ok=True)
     tmp = os.path.join(PENDING_DIR, "_prompt_tmp.txt")
     open(tmp, "w", encoding="utf-8").write(prompt)
-    for model in NEW_FIRST_MODELS:
+    for model in (models or NEW_FIRST_MODELS):
         if usage.get(model, 0) >= MODEL_LIMITS[model]:
             continue
         status, text = _call_one_model(model, prompt, tmp)
