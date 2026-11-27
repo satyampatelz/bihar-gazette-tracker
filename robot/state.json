@@ -1,5 +1,12 @@
 {
  "known_files": [
+  "1403_2_2026.pdf",
+  "1404_2_2026.pdf",
+  "1405_2_2026.pdf",
+  "1406_2_2026.pdf",
+  "1407_2_2026.pdf",
+  "1408_2_2026.pdf",
+  "1409_2_2026.pdf",
   "1410_2_2026.pdf",
   "1411_2_2026.pdf",
   "1412_2_2026.pdf",
@@ -51,8 +58,8 @@
    "gemini-3.5-flash-lite": 2
   },
   "2026-11-28": {
-   "gemini-3.5-flash-lite": 24
+   "gemini-3.5-flash-lite": 31
   }
  },
- "archive_next_page": 3
+ "archive_next_page": 4
 }
