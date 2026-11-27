@@ -141,6 +141,46 @@ def save_state(state):
     json.dump(state, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
 
 
+def _sort_key(g):
+    return (g["date"], int(g["number"]) if g["number"].isdigit() else 0)
+
+
+def merge_save_data(new_entries):
+    """Merge {file: entry} into the data file as it exists on disk NOW.
+    The new-Gazette checker and the archive runner both write this file;
+    merging at save time means neither can erase the other's work."""
+    try:
+        data = json.load(open(DATA_FILE))
+    except Exception:
+        data = {"gazettes": []}
+    by_file = {g["file"]: g for g in data["gazettes"]}
+    by_file.update(new_entries)
+    data["gazettes"] = sorted(by_file.values(), key=_sort_key, reverse=True)
+    json.dump(data, open(DATA_FILE, "w"), ensure_ascii=False, indent=1)
+
+
+def merge_save_state(state, known, page=None):
+    """Merge into state.json on disk: union of known files, highest
+    per-model usage counts, and the archive page when given."""
+    try:
+        disk = json.load(open(STATE_FILE))
+    except Exception:
+        disk = {}
+    usage = disk.get("usage", {})
+    for day, models in state.get("usage", {}).items():
+        du = usage.setdefault(day, {})
+        for m, c in models.items():
+            du[m] = max(du.get(m, 0), c)
+    out = {"known_files": sorted(set(disk.get("known_files", [])) | set(known)),
+           "usage": usage}
+    pg = page if page is not None else disk.get("archive_next_page",
+                                                 state.get("archive_next_page"))
+    if pg is not None:
+        out["archive_next_page"] = pg
+    json.dump(out, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
+    return out
+
+
 def download_pdf(file):
     path = os.path.join(PDF_DIR, file)
     if os.path.exists(path) and open(path, "rb").read(4) == b"%PDF":
@@ -249,12 +289,10 @@ def main():
     new_rows = [r for r in rows if r["file"] not in known]
     if not new_rows:
         log("Koi naya Gazette nahi hai. Robot wapas so jayega.")
-        save_state(state)
+        merge_save_state(state, known)
         return
 
-    data = json.load(open(DATA_FILE))
-    by_file = {g["file"]: g for g in data["gazettes"]}
-
+    added = {}
     for r in new_rows:
         log(f"NAYA Gazette mila: {r['number']} ({r['date_display']}, {r['type']})")
         pdf = download_pdf(r["file"])
@@ -277,16 +315,13 @@ def main():
             "effective_hi": result["effective_hi"], "effective_en": result["effective_en"],
             "notifications": [], "dept_list": [result["department"]],
         }
-        by_file[r["file"]] = entry
+        added[r["file"]] = entry
         known.add(r["file"])
         log(f"Summary taiyaar ({model}) - Gazette {r['number']} site data me jud gaya.")
 
-    data["gazettes"] = sorted(by_file.values(),
-                              key=lambda g: (g["date"], int(g["number"]) if g["number"].isdigit() else 0),
-                              reverse=True)
-    json.dump(data, open(DATA_FILE, "w"), ensure_ascii=False, indent=1)
-    state["known_files"] = sorted(known)
-    save_state(state)
+    if added:
+        merge_save_data(added)
+    merge_save_state(state, known)
     log("Ho gaya.")
 
 

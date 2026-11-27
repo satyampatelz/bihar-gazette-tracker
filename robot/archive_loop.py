@@ -65,13 +65,13 @@ def fetch_page(page_no):
         g.LIST_URL, data=body, headers={"User-Agent": "Mozilla/5.0"}))
 
 
-def save_all(state, data, by_file):
-    data["gazettes"] = sorted(
-        by_file.values(),
-        key=lambda x: (x["date"], int(x["number"]) if x["number"].isdigit() else 0),
-        reverse=True)
-    json.dump(data, open(g.DATA_FILE, "w"), ensure_ascii=False, indent=1)
-    g.save_state(state)
+def save_all(state, by_file, page):
+    """Merge-save, so the new-Gazette checker writing at the same time
+    is never erased (and its work is never erased by us)."""
+    g.merge_save_data(by_file)
+    merged = g.merge_save_state(state, set(state["known_files"]), page=page)
+    state.clear()
+    state.update(merged)
 
 
 def main():
@@ -96,8 +96,9 @@ def main():
         todo = [r for r in rows if r["file"] not in known]
         if not todo:
             page += 1
-            state["archive_next_page"] = page
-            g.save_state(state)
+            merged = g.merge_save_state(state, known, page=page)
+            state.clear()
+            state.update(merged)
             continue
         quota_over = False
         for r in todo:
@@ -127,19 +128,20 @@ def main():
             }
             known.add(r["file"])
             state["known_files"] = sorted(known)
-            save_all(state, data, by_file)
+            save_all(state, by_file, page)
             g.log(f"Purana Gazette jud gaya: {r['number']} ({r['date_display']}) [{model}] - kul {len(known)}")
             time.sleep(5)
         if quota_over:
-            save_all(state, data, by_file)
+            save_all(state, by_file, page)
             time.sleep(1800)  # check again in 30 min; a new day resets the limit
             state = g.load_state()
             known = set(state["known_files"])
             continue
         page += 1
-        state["archive_next_page"] = page
         state["known_files"] = sorted(known)
-        g.save_state(state)
+        merged = g.merge_save_state(state, known, page=page)
+        state.clear()
+        state.update(merged)
         time.sleep(10)
 
 
