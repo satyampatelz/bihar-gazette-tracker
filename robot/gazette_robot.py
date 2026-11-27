@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""
+Bihar Gazette Tracker - robot (Step 1, Rs 0 test version)
+
+What it does, every run:
+  1. Opens the official Gazette.aspx page and reads the newest 20 Gazettes.
+  2. Any Gazette whose PDF file name is not in state.json is NEW.
+  3. Downloads the new PDF from the official GazettePublished folder.
+  4. Extracts its text (pdftotext). Hindi in old PDFs is in Kruti Dev font
+     encoding - the summary prompt tells the AI this, so it decodes it.
+  5. Makes the Hindi + English summary with the Gemini API
+     (key read from the GEMINI_API_KEY environment variable, never saved
+     in any file). Without a key it runs in DRY-RUN mode: it saves the
+     extracted text and the exact prompt it would send, and stops there.
+  6. Adds the finished entry to data/site_data_v2.json (same format as the
+     website uses) and remembers the Gazette in state.json.
+
+Usage:
+  python3 gazette_robot.py            # one check + process new Gazettes
+  python3 gazette_robot.py --dry-run  # force dry-run even if a key exists
+"""
+import json, os, re, subprocess, sys, time, urllib.request, urllib.error
+from datetime import datetime, timezone, timedelta
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(BASE)
+STATE_FILE = os.path.join(BASE, "state.json")
+DATA_FILE = os.path.join(ROOT, "data", "site_data_v2.json")
+PDF_DIR = os.path.join(ROOT, "pdfs")
+TEXT_DIR = os.path.join(ROOT, "text")
+PENDING_DIR = os.path.join(BASE, "pending")
+LIST_URL = "https://egazette.bihar.gov.in/GazettePrinting/Gazette.aspx"
+PDF_URL = "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/{file}"
+IST = timezone(timedelta(hours=5, minutes=30))
+
+# Free-tier daily limits are per model, so the robot keeps its own count
+# per model per day and stops before crossing them.
+MODEL_LIMITS = {  # conservative free-tier requests/day (checked 27 Nov 2026)
+    "gemini-3.8-flash": 20,
+    "gemini-3.5-flash-lite": 500,
+    "gemini-3.1-flash-lite": 500,
+}
+NEW_FIRST_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+# The API key lives in the Secure Vault (custom.google-gemini connector).
+# This helper places the credential on the request; the robot never sees it.
+GEMINI_HELPER = os.path.expanduser(
+    "~/workspace/custom-connectors/custom.google-gemini/bin/gemini_generate.py")
+
+PROMPT = """You are the summariser for the Bihar Gazette Tracker website.
+Below is the raw text extracted from an official Bihar Government Gazette PDF
+(Gazette No. {number}, {type}, published {date}).
+
+IMPORTANT about the text: the Hindi parts of these PDFs are usually in the
+old Kruti Dev font encoding, so they appear as Latin-letter gibberish
+(for example "fcgkj" means the Hindi word for Bihar, "foHkkx" means
+"department"). Read and decode that Kruti Dev Hindi properly. Some PDFs are
+already in Unicode Hindi or English - use them as they are.
+
+Write the output ONLY from what the document itself says. Never invent a
+date, amount, name or fact. In particular, for the in-force (effective)
+line: only state a date or fact that the document itself states (for
+example an immediate-effect clause, a commencement clause, a Cabinet
+approval date, or a scheme period). If the document does not confirm when
+it takes effect, say exactly that it is not confirmed in this order.
+
+Return ONLY a JSON object with these fields:
+{{
+  "department": "department name in English",
+  "department_hi": "department name in Hindi (Devanagari)",
+  "title_hi": "a SHORT headline in Hindi (Devanagari), like a newspaper
+     headline, about 8 to 12 words - only the main point (what happened,
+     where, for whom). Do NOT copy the long official subject sentence",
+  "title_en": "a SHORT headline in English, like a newspaper headline,
+     about 8 to 12 words - only the main point (what happened, where,
+     for whom). Do NOT copy the long official subject sentence",
+  "summary_hi": ["paragraph 1 in Hindi", "paragraph 2", "..."],
+  "summary_en": ["paragraph 1 in English", "paragraph 2", "..."],
+  "effective_hi": "one short line in Hindi about when it takes effect",
+  "effective_en": "the same line in English",
+  "effective_status": "confirmed" if the document itself states the
+     in-force date/fact, otherwise "not_confirmed"
+}}
+The summary must cover everything important in the document: who/what it
+is about, the decision taken, all amounts, dates, names and numbers, and
+any approval mentioned. Write 2 to 4 paragraphs in each language, in
+simple, clear language. The Hindi and English summaries must say the same
+things.
+
+DOCUMENT TEXT:
+{text}
+"""
+
+
+def log(msg):
+    print(f"[{datetime.now(IST).strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def fetch(url, tries=5):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception as e:  # the official site drops connections often
+            last = e
+            time.sleep(3 * (i + 1))
+    raise RuntimeError(f"could not fetch {url}: {last}")
+
+
+def parse_listing(html):
+    """Rows of the DetailView grid: number | date | type | start | end | year | file"""
+    text = re.sub(r"<[^>]+>", "|", html)
+    text = re.sub(r"\s*\|\s*", "|", text)
+    text = re.sub(r"\|+", "|", text)
+    rows = []
+    pat = re.compile(
+        r"\|(\d{1,5})\|(\d{2})/(\d{2})/(\d{4})\|(Extra Ordinary|Ordinary)\|(\d+)\|(\d+)\|(\d{4})\|(\d+_\d+_\d+\.pdf)(?=\|)"
+    )
+    for m in pat.finditer(text):
+        num, mm, dd, yyyy, typ, start, end, year, file = m.groups()
+        rows.append({
+            "number": num,
+            "date": f"{yyyy}-{mm}-{dd}",
+            "date_display": datetime(int(yyyy), int(mm), int(dd)).strftime("%d %b %Y"),
+            "type": typ,
+            "pages": int(end) - int(start) + 1,
+            "year": year,
+            "file": file,
+        })
+    return rows
+
+
+def load_state():
+    if os.path.exists(STATE_FILE):
+        return json.load(open(STATE_FILE))
+    return {"known_files": [], "usage": {}}
+
+
+def save_state(state):
+    json.dump(state, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
+
+
+def download_pdf(file):
+    path = os.path.join(PDF_DIR, file)
+    if os.path.exists(path) and open(path, "rb").read(4) == b"%PDF":
+        return path
+    data = fetch(PDF_URL.format(file=file))
+    if data[:4] != b"%PDF":
+        raise RuntimeError(f"{file}: downloaded file is not a PDF")
+    open(path, "wb").write(data)
+    return path
+
+
+def extract_text(pdf_path, number):
+    out = os.path.join(TEXT_DIR, f"{number}.txt")
+    import shutil
+    if shutil.which("pdftotext"):
+        subprocess.run(["pdftotext", "-layout", pdf_path, out], check=True)
+        return open(out, encoding="utf-8", errors="replace").read()
+    # Windows laptops have no pdftotext - use pypdf (pip install pypdf)
+    from pypdf import PdfReader
+    reader = PdfReader(pdf_path)
+    text = "\n".join((p.extract_text() or "") for p in reader.pages)
+    open(out, "w", encoding="utf-8").write(text)
+    return text
+
+
+def usage_today(state):
+    day = datetime.now(IST).strftime("%Y-%m-%d")
+    return state["usage"].setdefault(day, {})
+
+
+def _call_one_model(model, prompt, tmp):
+    """One API call. Returns (status, text): status is ok | quota | error.
+    On Muse's machine the call goes through the Secure Vault connector
+    helper. Anywhere else (Sat's laptop, the future server) it uses the
+    GEMINI_API_KEY environment variable directly."""
+    if os.path.exists(GEMINI_HELPER):
+        p = subprocess.run([sys.executable, GEMINI_HELPER, model, tmp],
+                           capture_output=True, text=True, timeout=300)
+        if p.returncode == 2:
+            return "quota", ""
+        if p.returncode != 0:
+            return "error", p.stderr.strip()[:120]
+        return "ok", p.stdout
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        return "error", "GEMINI_API_KEY set nahi hai"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+    }).encode()
+    req = urllib.request.Request(url, data=body, headers={
+        "Content-Type": "application/json", "x-goog-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=240) as r:
+            resp = json.load(r)
+        return "ok", resp["candidates"][0]["content"]["parts"][0]["text"]
+    except urllib.error.HTTPError as e:
+        return ("quota", "") if e.code == 429 else ("error", f"HTTP {e.code}")
+    except Exception as e:
+        return "error", str(e)[:120]
+
+
+def call_gemini(prompt, state, dry_run):
+    """Returns (parsed_json, model_used) or (None, reason)."""
+    if dry_run:
+        return None, "dry-run"
+    usage = usage_today(state)
+    tmp = os.path.join(PENDING_DIR, "_prompt_tmp.txt")
+    open(tmp, "w", encoding="utf-8").write(prompt)
+    for model in NEW_FIRST_MODELS:
+        if usage.get(model, 0) >= MODEL_LIMITS[model]:
+            continue
+        status, text = _call_one_model(model, prompt, tmp)
+        if status == "quota":
+            usage[model] = MODEL_LIMITS[model]  # quota over for today
+            continue
+        if status != "ok":
+            log(f"{model} se summary nahi bani ({text}); agla model try karta hu.")
+            continue
+        usage[model] = usage.get(model, 0) + 1
+        try:
+            return json.loads(text), model
+        except Exception:
+            log(f"{model} ka jawab JSON nahi tha; agla model try karta hu.")
+            continue
+    return None, "sab models par limit/kharabi - summary baaki hai"
+
+
+def main():
+    dry_run = "--dry-run" in sys.argv
+    for d in (PENDING_DIR, PDF_DIR, TEXT_DIR, os.path.dirname(DATA_FILE)):
+        os.makedirs(d, exist_ok=True)
+    state = load_state()
+    known = set(state["known_files"])
+
+    html = fetch(LIST_URL).decode("utf-8", errors="replace")
+    rows = parse_listing(html)
+    if not rows:
+        log("Listing page read, but no Gazette rows found - site may have changed.")
+        return
+    log(f"Site par abhi {len(rows)} Gazette dikhe; sabse naye: " +
+        ", ".join(r["number"] for r in rows[:3]))
+
+    new_rows = [r for r in rows if r["file"] not in known]
+    if not new_rows:
+        log("Koi naya Gazette nahi hai. Robot wapas so jayega.")
+        save_state(state)
+        return
+
+    data = json.load(open(DATA_FILE))
+    by_file = {g["file"]: g for g in data["gazettes"]}
+
+    for r in new_rows:
+        log(f"NAYA Gazette mila: {r['number']} ({r['date_display']}, {r['type']})")
+        pdf = download_pdf(r["file"])
+        text = extract_text(pdf, r["number"])
+        prompt = PROMPT.format(number=r["number"], type=r["type"],
+                               date=r["date_display"], text=text[:60000])
+        result, model = call_gemini(prompt, state, dry_run)
+        if result is None:
+            pfile = os.path.join(PENDING_DIR, r["file"].replace(".pdf", ".prompt.txt"))
+            open(pfile, "w", encoding="utf-8").write(prompt)
+            log(f"Summary abhi nahi bani ({model}). Text + prompt surakshit: {pfile}")
+            continue
+        entry = {
+            "date": r["date"], "date_display": r["date_display"], "file": r["file"],
+            "number": r["number"], "pages": r["pages"], "type": r["type"],
+            "summary_status": "ready",
+            "department": result["department"], "department_hi": result["department_hi"],
+            "title_hi": result["title_hi"], "title_en": result["title_en"],
+            "summary_hi": result["summary_hi"], "summary_en": result["summary_en"],
+            "effective_hi": result["effective_hi"], "effective_en": result["effective_en"],
+            "notifications": [], "dept_list": [result["department"]],
+        }
+        by_file[r["file"]] = entry
+        known.add(r["file"])
+        log(f"Summary taiyaar ({model}) - Gazette {r['number']} site data me jud gaya.")
+
+    data["gazettes"] = sorted(by_file.values(),
+                              key=lambda g: (g["date"], int(g["number"]) if g["number"].isdigit() else 0),
+                              reverse=True)
+    json.dump(data, open(DATA_FILE, "w"), ensure_ascii=False, indent=1)
+    state["known_files"] = sorted(known)
+    save_state(state)
+    log("Ho gaya.")
+
+
+if __name__ == "__main__":
+    main()
