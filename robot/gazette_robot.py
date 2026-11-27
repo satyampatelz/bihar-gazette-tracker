@@ -115,7 +115,7 @@ def parse_listing(html):
     text = re.sub(r"\|+", "|", text)
     rows = []
     pat = re.compile(
-        r"\|(\d{1,5})\|(\d{2})/(\d{2})/(\d{4})\|(Extra Ordinary|Ordinary)\|(\d+)\|(\d+)\|(\d{4})\|(\d+_\d+_\d+\.pdf)(?=\|)"
+        r"\|(\d{1,5})\|(\d{1,2})/(\d{1,2})/(\d{4})\|(Extra Ordinary|Ordinary)\|(\d+)\|(\d+)\|(\d{4})\|(\d+_\d+_\d+\.pdf)(?=\|)"
     )
     for m in pat.finditer(text):
         num, mm, dd, yyyy, typ, start, end, year, file = m.groups()

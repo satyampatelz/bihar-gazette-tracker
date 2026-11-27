@@ -81,6 +81,10 @@ def main():
     data = json.load(open(g.DATA_FILE, encoding="utf-8"))
     by_file = {x["file"]: x for x in data["gazettes"]}
     g.log(f"Archive shuru: page {page} se, abhi tak {len(known)} Gazette ho gaye hai.")
+    if page > 2:
+        page -= 2
+        g.log(f"Pakka karne ke liye 2 page peeche (page {page}) se phir dekh lega - "
+              "koi Gazette chhoota ho to pakad lega, bane hue dobara nahi banenge.")
 
     empty_hits = 0
     while True:
