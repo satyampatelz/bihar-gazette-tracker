@@ -1,5 +1,15 @@
 # Sat ke liye — Roz Robot Kaise Chalana Hai
 
+## Sabse aasan tareeka — RUN.bat (roz bas yehi karna hai)
+
+Repo wale folder me **RUN.bat** naam ki file hai — us par **double-click** kar do. Wo khud:
+1. GitHub se naya code kheech legi (git pull)
+2. Dono program ki **do window khol degi** — dono ko khula chhod do, band mat karna
+
+Bas itna hi. Neeche wale lambe step sirf tab ke liye hai jab RUN.bat kabhi kaam na kare.
+
+---
+
 **Do program hai, do window me chalte hai:**
 1. **Pehla (refresh wala)** — `robot_loop.py` — har 2 minute naya Gazette dekhta hai
 2. **Dusra (purane wala)** — `archive_loop.py` — purane Gazette ek-ek karke add karta hai
