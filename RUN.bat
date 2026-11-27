@@ -2,6 +2,7 @@
 title Bihar Gazette Tracker - Robot Chalao
 cd /d %~dp0
 echo GitHub se naya code le rahe hai (git pull)...
+git config pull.rebase true
 git pull
 echo.
 echo Do window khul rahi hai - dono ko KHULA chhodna, band mat karna.
