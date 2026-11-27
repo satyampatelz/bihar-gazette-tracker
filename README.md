@@ -1,3 +1,48 @@
+# Sat ke liye — Roz Robot Kaise Chalana Hai
+
+**Do program hai, do window me chalte hai:**
+1. **Pehla (refresh wala)** — `robot_loop.py` — har 2 minute naya Gazette dekhta hai
+2. **Dusra (purane wala)** — `archive_loop.py` — purane Gazette ek-ek karke add karta hai
+
+## Har baar laptop kholne pe ye karo
+
+**Step 1.** Ek **cmd** window kholo (Start dabao, `cmd` likho, Enter)
+
+**Step 2.** Ye lambi line poori copy karke chalao (robot wale folder me jaane ke liye):
+```
+cd C:\Users\sp385\Downloads\bihar-gazette-tracker-main\bihar-gazette-tracker-main\bihar-gazette-tracker\robot
+```
+
+**Step 3.** Hamesha pehle ye chalao (GitHub se naya code/fix lene ke liye):
+```
+git pull
+```
+`Already up to date` aaye to sab theek hai.
+
+**Step 4.** Isi window me **pehla program** chalao:
+```
+python robot_loop.py
+```
+Window me har 2 minute line aati rahegi — matlab kaam ho raha hai. **Window khuli chhodo.**
+
+**Step 5.** Ek **dusri nayi cmd** window kholo, phir **Step 2** wali line phir chalao (usi folder me jaane ke liye)
+
+**Step 6.** Dusri window me **purane wala program** chalao:
+```
+python archive_loop.py
+```
+**Ye window bhi khuli chhodo.**
+
+## Dhyaan rahe
+
+- **Laptop band = dono kaam band.** Laptop khologe to upar wale step se dobara chalana hai — kuch khota nahi, kaam wahi se aage badhta hai jahan ruka tha
+- **Downloads wala purana bada folder DELETE mat karna** — asal copy usi ke andar hai, wo delete hua to ye bhi chala jayega
+- Gemini key pehle se lagi hui hai — dobara kuch nahi karna
+- Window me **laal rang ka error** dikhe to band mat karo — photo kheench ke Muse ko bhej do
+- Kaam ho raha hai ya nahi, aise pata chalega: window me nayi line aati rahegi, aur website pe Gazette ki ginti badhti rahegi — https://satyampatelz.github.io/bihar-gazette-tracker/
+
+---
+
 # Bihar Gazette Tracker — Robot
 
 An automatic tracker for the official Bihar e-Gazette
