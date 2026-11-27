@@ -78,7 +78,7 @@ def main():
     state = g.load_state()
     known = set(state["known_files"])
     page = int(state.get("archive_next_page", 2))
-    data = json.load(open(g.DATA_FILE))
+    data = json.load(open(g.DATA_FILE, encoding="utf-8"))
     by_file = {x["file"]: x for x in data["gazettes"]}
     g.log(f"Archive shuru: page {page} se, abhi tak {len(known)} Gazette ho gaye hai.")
 

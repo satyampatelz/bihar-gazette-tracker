@@ -133,12 +133,12 @@ def parse_listing(html):
 
 def load_state():
     if os.path.exists(STATE_FILE):
-        return json.load(open(STATE_FILE))
+        return json.load(open(STATE_FILE, encoding="utf-8"))
     return {"known_files": [], "usage": {}}
 
 
 def save_state(state):
-    json.dump(state, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
+    json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def _sort_key(g):
@@ -152,7 +152,7 @@ def merge_save_data(new_entries, official_total=None):
     Also refreshes data.js at the project root - that is the file the
     public website reads, so pushing it updates the site."""
     try:
-        data = json.load(open(DATA_FILE))
+        data = json.load(open(DATA_FILE, encoding="utf-8"))
     except Exception:
         data = {"gazettes": []}
     by_file = {g["file"]: g for g in data["gazettes"]}
@@ -161,7 +161,7 @@ def merge_save_data(new_entries, official_total=None):
     data["last_checked"] = datetime.now(IST).strftime("%d %b %Y")
     if official_total:
         data["official_total"] = official_total
-    json.dump(data, open(DATA_FILE, "w"), ensure_ascii=False, indent=1)
+    json.dump(data, open(DATA_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, "data.js"), "w", encoding="utf-8") as f:
         f.write("var DATA = " + json.dumps(data, ensure_ascii=False) + ";\n")
 
@@ -196,7 +196,7 @@ def merge_save_state(state, known, page=None):
     """Merge into state.json on disk: union of known files, highest
     per-model usage counts, and the archive page when given."""
     try:
-        disk = json.load(open(STATE_FILE))
+        disk = json.load(open(STATE_FILE, encoding="utf-8"))
     except Exception:
         disk = {}
     usage = disk.get("usage", {})
@@ -210,7 +210,7 @@ def merge_save_state(state, known, page=None):
                                                  state.get("archive_next_page"))
     if pg is not None:
         out["archive_next_page"] = pg
-    json.dump(out, open(STATE_FILE, "w"), ensure_ascii=False, indent=1)
+    json.dump(out, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return out
 
 
