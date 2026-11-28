@@ -35,34 +35,90 @@ def _hidden(html, name):
     return m.group(1) if m else ""
 
 
-def fetch_page(page_no):
-    """One listing page of the official site, via its own pager postback."""
-    cj = http.cookiejar.CookieJar()
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+# The official site happily serves a real browser that clicks page by
+# page, but it refuses (HTTP 500 / dropped connection) a program that
+# jumps straight to a deep page from a fresh session - seen live on
+# 28 Nov 2026, when direct jumps to pages 11-13 all failed while a
+# browser walked to page 12 without a single error. So this walker
+# keeps ONE session and steps forward one page at a time, always with
+# the previous page's own form state - exactly like a person clicking.
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8",
+    "Referer": g.LIST_URL,
+}
 
-    def open_with_retry(req):
+
+class _Walker:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        cj = http.cookiejar.CookieJar()
+        self.op = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(cj))
+        self.page = 0      # no page fetched yet in this session
+        self.html = ""
+
+    def _open(self, req):
         last = None
-        for i in range(5):
+        for i in range(3):
             try:
-                return op.open(req, timeout=60).read().decode("utf-8", errors="replace")
+                return self.op.open(req, timeout=60).read().decode(
+                    "utf-8", errors="replace")
             except Exception as e:  # the official site drops connections often
                 last = e
                 time.sleep(3 * (i + 1))
-        raise RuntimeError(f"page {page_no} nahi khula: {last}")
+        raise RuntimeError(f"site jawab nahi de raha: {last}")
 
-    first = open_with_retry(urllib.request.Request(
-        g.LIST_URL, headers={"User-Agent": "Mozilla/5.0"}))
-    if page_no == 1:
-        return first
-    body = urllib.parse.urlencode({
-        "__EVENTTARGET": "ctl00$ContentPlaceHolder1$DetailView",
-        "__EVENTARGUMENT": f"Page${page_no}",
-        "__VIEWSTATE": _hidden(first, "__VIEWSTATE"),
-        "__VIEWSTATEGENERATOR": _hidden(first, "__VIEWSTATEGENERATOR"),
-        "__EVENTVALIDATION": _hidden(first, "__EVENTVALIDATION"),
-    }).encode()
-    return open_with_retry(urllib.request.Request(
-        g.LIST_URL, data=body, headers={"User-Agent": "Mozilla/5.0"}))
+    def _step(self, target):
+        body = urllib.parse.urlencode({
+            "__EVENTTARGET": "ctl00$ContentPlaceHolder1$DetailView",
+            "__EVENTARGUMENT": f"Page${target}",
+            "__VIEWSTATE": _hidden(self.html, "__VIEWSTATE"),
+            "__VIEWSTATEGENERATOR": _hidden(self.html, "__VIEWSTATEGENERATOR"),
+            "__EVENTVALIDATION": _hidden(self.html, "__EVENTVALIDATION"),
+        }).encode()
+        self.html = self._open(urllib.request.Request(
+            g.LIST_URL, data=body, headers=HEADERS))
+        self.page = target
+
+    def get(self, page_no):
+        if self.page == page_no and self.html:
+            return self.html
+        try:
+            if self.page == 0 or self.page > page_no:
+                self.html = self._open(urllib.request.Request(
+                    g.LIST_URL, headers=HEADERS))
+                self.page = 1
+            while self.page < page_no:
+                self._step(self.page + 1)
+            return self.html
+        except Exception:
+            # Session may have gone stale - start once more from page 1,
+            # the way a person reopening the site would.
+            self.reset()
+            self.html = self._open(urllib.request.Request(
+                g.LIST_URL, headers=HEADERS))
+            self.page = 1
+            while self.page < page_no:
+                self._step(self.page + 1)
+            return self.html
+
+
+_WALKER = _Walker()
+
+
+def fetch_page(page_no):
+    """One listing page of the official site, walked to like a browser."""
+    try:
+        return _WALKER.get(page_no)
+    except Exception as e:
+        _WALKER.reset()
+        raise RuntimeError(f"page {page_no} nahi khula: {e}")
 
 
 def save_all(state, by_file, page):
