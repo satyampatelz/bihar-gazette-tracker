@@ -121,7 +121,7 @@ def parse_listing(html):
         num, mm, dd, yyyy, typ, start, end, year, file = m.groups()
         rows.append({
             "number": num,
-            "date": f"{yyyy}-{mm}-{dd}",
+            "date": f"{yyyy}-{int(mm):02d}-{int(dd):02d}",
             "date_display": datetime(int(yyyy), int(mm), int(dd)).strftime("%d %b %Y"),
             "type": typ,
             "pages": int(end) - int(start) + 1,
@@ -141,8 +141,21 @@ def save_state(state):
     json.dump(state, open(STATE_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def _pad_date(d):
+    """'2026-9-9' -> '2026-09-09'. The official grid prints dates
+    without zero-padding; stored unpadded, string sorting puts
+    September above November ('9' > '1'), which scrambled the
+    site's newest-first order until this was fixed (28 Nov 2026)."""
+    try:
+        y, m, dd = (int(p) for p in str(d).split("-"))
+        return f"{y:04d}-{m:02d}-{dd:02d}"
+    except Exception:
+        return str(d)
+
+
 def _sort_key(g):
-    return (g["date"], int(g["number"]) if g["number"].isdigit() else 0)
+    ymd = tuple(int(p) for p in _pad_date(g["date"]).split("-"))
+    return (ymd, int(g["number"]) if g["number"].isdigit() else 0)
 
 
 def merge_save_data(new_entries, official_total=None):
@@ -157,6 +170,8 @@ def merge_save_data(new_entries, official_total=None):
         data = {"gazettes": []}
     by_file = {g["file"]: g for g in data["gazettes"]}
     by_file.update(new_entries)
+    for g in by_file.values():
+        g["date"] = _pad_date(g.get("date", ""))
     data["gazettes"] = sorted(by_file.values(), key=_sort_key, reverse=True)
     data["last_checked"] = datetime.now(IST).strftime("%d %b %Y")
     if official_total:
