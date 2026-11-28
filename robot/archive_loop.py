@@ -184,19 +184,26 @@ def main():
                 quota_over = True
                 g.log("Aaj ki free limit khatm - archive yahi ruk gaya, kal yahi se aage badhega.")
                 break
-            by_file[r["file"]] = {
-                "date": r["date"], "date_display": r["date_display"], "file": r["file"],
-                "number": r["number"], "pages": r["pages"], "type": r["type"],
-                "summary_status": "ready",
-                "department": result["department"], "department_hi": result["department_hi"],
-                "title_hi": result["title_hi"], "title_en": result["title_en"],
-                "summary_hi": result["summary_hi"], "summary_en": result["summary_en"],
-                "effective_hi": result["effective_hi"], "effective_en": result["effective_en"],
-                "notifications": [], "dept_list": [result["department"]],
-            }
-            known.add(r["file"])
-            state["known_files"] = sorted(known)
-            save_all(state, by_file, page)
+            try:
+                by_file[r["file"]] = {
+                    "date": r["date"], "date_display": r["date_display"], "file": r["file"],
+                    "number": r["number"], "pages": r["pages"], "type": r["type"],
+                    "summary_status": "ready",
+                    "department": result["department"], "department_hi": result["department_hi"],
+                    "title_hi": result["title_hi"], "title_en": result["title_en"],
+                    "summary_hi": result["summary_hi"], "summary_en": result["summary_en"],
+                    "effective_hi": result["effective_hi"], "effective_en": result["effective_en"],
+                    "notifications": [], "dept_list": [result["department"]],
+                }
+                known.add(r["file"])
+                state["known_files"] = sorted(known)
+                save_all(state, by_file, page)
+            except Exception as e:
+                # One bad Gazette must never kill the whole run - skip
+                # it (it stays unknown, so a later walk retries it).
+                by_file.pop(r["file"], None)
+                g.log(f"Gazette {r['number']}: entry banane me gadbad ({e}); chhod ke aage badha.")
+                continue
             g.log(f"Purana Gazette jud gaya: {r['number']} ({r['date_display']}) [{model}] - kul {len(known)}")
             time.sleep(5)
         if quota_over:

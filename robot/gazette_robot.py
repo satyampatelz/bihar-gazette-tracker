@@ -302,6 +302,41 @@ def _call_one_model(model, prompt, tmp):
         return "error", str(e)[:120]
 
 
+SUMMARY_KEYS = ("department", "department_hi", "title_hi", "title_en",
+                "summary_hi", "summary_en", "effective_hi", "effective_en")
+
+
+def _normalize_summary(parsed):
+    """Gemini mostly returns the summary as one JSON object, but
+    sometimes wraps it in a list ([{...}]) or returns a summary as a
+    plain string instead of a list of paragraphs. The list shape once
+    crashed the archive runner with 'list indices must be integers'
+    (28 Nov 2026). Unwrap/coerce what is safe; return None for
+    anything unusable so the caller tries the next model."""
+    if isinstance(parsed, list):
+        if len(parsed) == 1 and isinstance(parsed[0], dict):
+            parsed = parsed[0]
+        else:
+            return None
+    if not isinstance(parsed, dict):
+        return None
+    if any(k not in parsed for k in SUMMARY_KEYS):
+        return None
+    for k in ("summary_hi", "summary_en"):
+        v = parsed[k]
+        if isinstance(v, str):
+            parsed[k] = [v]
+        elif isinstance(v, list):
+            parsed[k] = [str(x) for x in v]
+        else:
+            return None
+    for k in ("department", "department_hi", "title_hi", "title_en",
+              "effective_hi", "effective_en"):
+        if not isinstance(parsed[k], str):
+            parsed[k] = str(parsed[k])
+    return parsed
+
+
 def call_gemini(prompt, state, dry_run, models=None):
     """Returns (parsed_json, model_used) or (None, reason)."""
     if dry_run:
@@ -322,10 +357,13 @@ def call_gemini(prompt, state, dry_run, models=None):
             continue
         usage[model] = usage.get(model, 0) + 1
         try:
-            return json.loads(text), model
+            parsed = _normalize_summary(json.loads(text))
         except Exception:
-            log(f"{model} ka jawab JSON nahi tha; agla model try karta hu.")
+            parsed = None
+        if parsed is None:
+            log(f"{model} ka jawab sahi shape me nahi tha; agla model try karta hu.")
             continue
+        return parsed, model
     return None, "sab models par limit/kharabi - summary baaki hai"
 
 
