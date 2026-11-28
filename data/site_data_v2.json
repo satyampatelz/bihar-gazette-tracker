@@ -20757,10 +20757,41 @@
    "dept_list": [
     "Transport Department"
    ]
+  },
+  {
+   "date": "2026-07-08",
+   "date_display": "08 Jul 2026",
+   "file": "27_1_2026.pdf",
+   "number": "27",
+   "pages": 16,
+   "type": "Ordinary",
+   "summary_status": "ready",
+   "department": "Higher Education Department / Minor Water Resources Department / Home Department (Prisons)",
+   "department_hi": "उच्च शिक्षा विभाग / लघु जल संसाधन विभाग / गृह विभाग (कारा)",
+   "title_hi": "बिहार गजट में विभिन्न विभागों के संकल्प, अधिसूचनाएं और दंड आदेश प्रकाशित",
+   "title_en": "Resolutions, notifications and penalty orders of various departments published in Bihar Gazette",
+   "summary_hi": [
+    "उच्च शिक्षा विभाग द्वारा राज्य के 208 प्रखंडों में डिग्री महाविद्यालयों के अस्थायी संचालन हेतु पूर्व में जारी संकल्प संख्या-633 दिनांक 30-04-2026 के अनुपूरक के रूप में सहरसा, भागलपुर, बेतिया और शिवहर जिलों के अंतर्गत आने वाले कुछ संस्थानों के स्थानों में संशोधन किया गया है।",
+    "लघु जल संसाधन विभाग की अधिसूचना के तहत सामान्य प्रशासन विभाग की 2023 नियमावली के आधार पर बिहार अभियंत्रण सेवा के 10 सहायक अभियंत्रों (यांत्रिक) को उनके वेतन स्तर-11 में कार्यकारी प्रभार के तहत कार्यपालक अभियंता (यांत्रिक) के पद पर अस्थायी रूप से स्थापित किया गया है।",
+    "गृह विभाग (कारा) के संकल्पों के अंतर्गत, आदर्श केंद्रीय कारा बेउर, पटना के अधीक्षक नीरज कुमार झा को कारा निरीक्षण के दौरान गंभीर अनियमितताओं और कुव्यवस्था के कारण निलंबित कर दिया गया है, तथा पूर्व कैदी कल्याण अधिकारी राजीव कुमार के विरुद्ध वित्तीय अनियमितताओं के मामले में की गई विभागीय कार्रवाई के तहत उनके पुनर्विलोकन आवेदन को अस्वीकृत कर दिया गया है।",
+    "इसके अतिरिक्त, मंत्रिमंडल की स्वीकृति के बाद समस्तीपुर के तत्कालीन जिला अवर निबंधक मणिरंजन को आय से अधिक संपत्ति (भ्रष्टाचार निवारण अधिनियम) के मामले में बिहार सरकारी सेवक (वर्गीकरण, नियंत्रण एवं अपील) नियमावली के तहत सेवा से बर्खास्त कर दिया गया है, तथा विभिन्न व्यक्तियों द्वारा नाम परिवर्तन संबंधी कई घोषणाएं भी गजट में प्रकाशित की गई हैं।"
+   ],
+   "summary_en": [
+    "The Higher Education Department has amended the locations of certain institutions for the provisional operation of degree colleges in blocks of Saharsa, Bhagalpur, Bettiah, and Shivhar districts, modifying its earlier resolution dated 30-04-2026.",
+    "Under a notification by the Minor Water Resources Department, 10 Assistant Engineers (Mechanical) of the Bihar Engineering Service have been given temporary executive charge as Executive Engineers (Mechanical) in pay level-11 based on a screening committee recommendation.",
+    "The Home Department (Prisons) has suspended Neeraj Kumar Jha, Superintendent of Model Central Jail, Beur, Patna, due to serious irregularities found during an inspection, and rejected the review application of former Prisoner Welfare Officer Rajiv Kumar regarding financial irregularities in the Crime Victim Welfare Trust account.",
+    "Additionally, following cabinet approval, former District Sub-Registrar of Samastipur, Maniranjan, has been dismissed from service under corruption and disproportionate assets charges, and various public name-change notifications have been published in the gazette."
+   ],
+   "effective_hi": "विभिन्न आदेशों और संकल्पों के लिए उनकी अपनी प्रवृष्टि तिथियां (जैसे 17 जून 2026, 23 जून 2026 आदि) और कुछ के लिए तत्काल प्रभाव का उल्लेख है।",
+   "effective_en": "Their respective effective dates (such as June 17, 2026, June 23, 2026, etc.) and immediate effect clauses are stated in the respective orders and resolutions.",
+   "notifications": [],
+   "dept_list": [
+    "Higher Education Department / Minor Water Resources Department / Home Department (Prisons)"
+   ]
   }
  ],
  "pdf_base": "https://egazette.bihar.gov.in/GazettePrinting/GazettePublished/",
  "source": "Official eGazette Bihar — https://egazette.bihar.gov.in/GazettePrinting/ (data fetched live on 27 Nov 2026)",
  "official_total": "20,888",
- "last_checked": "28 Nov 2026"
+ "last_checked": "29 Nov 2026"
 }

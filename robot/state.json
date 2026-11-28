@@ -440,6 +440,7 @@
   "1452_2_2026.pdf",
   "1453_2_2026.pdf",
   "1454_2_2026.pdf",
+  "27_1_2026.pdf",
   "28_1_2026.pdf",
   "29_1_2026.pdf",
   "30_1_2026.pdf",
@@ -707,7 +708,10 @@
   "2026-11-28": {
    "gemini-3.5-flash-lite": 500,
    "gemini-3.1-flash-lite": 209
+  },
+  "2026-11-29": {
+   "gemini-3.5-flash-lite": 1
   }
  },
- "archive_next_page": 35
+ "archive_next_page": 36
 }
