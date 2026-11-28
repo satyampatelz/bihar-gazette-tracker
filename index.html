@@ -519,23 +519,6 @@
           .replace(/"/g,'&quot;');
       }
 
-      function relAge(iso){
-        var d = new Date(iso + 'T00:00:00');
-        var now = new Date();
-        var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        var days = Math.round((b - a) / 86400000);
-        if (days <= 0) return 'Today · आज';
-        if (days === 1) return '1 day ago · 1 दिन पहले';
-        if (days < 30) return days + ' days ago · ' + days + ' दिन पहले';
-        var months = Math.floor(days / 30);
-        if (months < 12){
-          return months === 1 ? '1 month ago · 1 महीना पहले' : months + ' months ago · ' + months + ' महीने पहले';
-        }
-        var years = Math.floor(months / 12);
-        return years === 1 ? '1 year ago · 1 साल पहले' : years + ' years ago · ' + years + ' साल पहले';
-      }
-
       var DL_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>';
       var EYE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
@@ -568,27 +551,6 @@
         return '<h4 class="headline">' + head + '</h4>';
       }
 
-      var NOTIF_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      function fmtNotifDate(d){
-        var m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d || '');
-        if (!m) return d || '';
-        return parseInt(m[2], 10) + ' ' + NOTIF_MONTHS[parseInt(m[1], 10) - 1] + ' ' + m[3];
-      }
-
-      function notifLine(g){
-        var ns = g.notifications || [];
-        var detail;
-        if (ns.length === 1 && ns[0].notif_no){
-          detail = 'No. ' + esc(ns[0].notif_no)
-            + (ns[0].date ? ' · ' + esc(fmtNotifDate(ns[0].date)) : '');
-        } else if (ns.length > 1){
-          detail = 'कुल ' + ns.length + ' · Total ' + ns.length + ' in this Gazette';
-        } else {
-          detail = 'अभी registry में नहीं · Not yet listed';
-        }
-        return '<p class="notif-line"><span class="notif-label">अधिसूचना · Notification:</span> <span class="notif-detail">' + detail + '</span></p>';
-      }
-
       function cardHTML(g, idx){
         var ready = g.summary_status === 'ready';
         var typeBadge = g.type === 'Extra Ordinary'
@@ -599,12 +561,10 @@
         h += '<div class="card-top"><h3 class="gnum"><span class="gnum-label">Gazette No.</span> <span class="gnum-num">' + esc(g.number) + '</span></h3>' + typeBadge + '</div>';
         h += '<div class="card-meta">'
            + '<span>📅 ' + esc(g.date_display) + '</span>'
-           + '<span class="age">' + esc(relAge(g.date)) + '</span>'
            + '<span>' + esc(g.pages) + (g.pages === 1 ? ' page' : ' pages') + ' · पृष्ठ</span>'
            + '</div>';
         h += deptLine(g);
         h += headlineBlock(g);
-        h += notifLine(g);
         if (ready){
           if (g.effective_en || g.effective_hi){
             var effEn = g.effective_en || '';
