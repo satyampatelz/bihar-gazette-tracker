@@ -6377,6 +6377,37 @@
   {
    "date": "2026-8-17",
    "date_display": "17 Aug 2026",
+   "file": "997_2_2026.pdf",
+   "number": "997",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Home Department (Bihar Home Guards)",
+   "department_hi": "गृह विभाग (बिहार गृह रक्षा वाहिनी)",
+   "title_hi": "बिहार गृह रक्षा वाहिनी के अधिकारियों का स्थानांतरण एवं पदस्थापन",
+   "title_en": "Transfer and posting of Bihar Home Guards officers issued",
+   "summary_hi": [
+    "बिहार सरकार के गृह रक्षा वाहिनी के संवर्ग के अधिकारियों के स्थानांतरण और पदस्थापन की अधिसूचना जारी की गई है, जिसके तहत कई अधिकारियों को नए पदों पर पदस्थापित किया गया है और अतिरिक्त प्रभार भी प्रदान किया गया है।",
+    "श्रीमती रश्मि (प्रमंडल्य समादेष्टा, पटना जिला समादेष्टा-सह-जिला अग्निशमन अधिकारी, अंचल) को अपने वेतनमान में प्रमंडलीय समादेष्टा, गयाजी के पद पर पदस्थापित किया गया है तथा उन्हें वरीय जिला समादेष्टा-सह-जिला अग्निशमन अधिकारी, गयाजी का अतिरिक्त प्रभार दिया गया है।",
+    "श्रीमती प्रभा कुमारी (वरीय जिला समादेष्टा, सीतामढ़ी) को अपने वेतनमान में जिला समादेष्टा-सह-जिला अग्निशमन अधिकारी, औरंगाबाद पद पर पदस्थापित किया गया है। श्री अमन कुमार सिंह (जिला समादेष्टा, छपरा) को अपने वेतनमान में जिला समादेष्टा-सह-जिला अग्निशमन अधिकारी, गया पद पर पदस्थापित किया गया है और वैशाली का अतिरिक्त प्रभार दिया गया है। श्री प्रेमचंद्र (जिला समादेष्टा, नालंदा) को अपने वेतनमान में जिला समादेष्टा-सह-जिला अग्निशमन अधिकारी, वैशाली पद पर पदस्थापित किया गया है और मुख्यालय, बिहार गृह रक्षा वाहिनी, पटना का अतिरिक्त प्रभार दिया गया है।",
+    "इसके फलस्वरूप श्री मनोज कुमार नट, उप महासमादेष्टा, गया जी गया के प्रमंडलीय समादेष्टा के अतिरिक्त प्रभार से मुक्त हो जाएंगे। सभी अधिकारियों को बिना पारगमन अवधि का उपयोग किए अविलंब योगदान करने का निर्देश दिया गया है।"
+   ],
+   "summary_en": [
+    "An official notification regarding the transfer and posting of officers of the Bihar Home Guards cadre has been issued by the Government of Bihar, assigning new postings and additional charges.",
+    "Smt. Rashmi (Divisional Commandant, Patna / District Commandant-cum-District Fire Officer, Zonal) has been posted in her pay scale as Divisional Commandant, Gaya ji, with additional charge as Senior District Commandant-cum-District Fire Officer, Gaya ji.",
+    "Smt. Prabha Kumari (Senior District Commandant, Sitamarhi) has been posted as District Commandant-cum-District Fire Officer, Aurangabad. Shri Aman Kumar Singh (District Commandant, Chhapra) has been posted as District Commandant-cum-District Fire Officer, Gaya, with additional charge of Vaishali. Shri Premchandra (District Commandant, Nalanda) has been posted as District Commandant-cum-District Fire Officer, Vaishali, with additional charge of Headquarters, Bihar Home Guards, Patna.",
+    "Consequently, Shri Manoj Kumar Nat, Deputy Inspector General, Gaya ji, will be relieved from the additional charge of Divisional Commandant. All concerned officers are directed to join their new postings immediately without availing transit period and report to the department."
+   ],
+   "effective_hi": "बिना पारगमन अवधि का उपयोग किए अविलंब योगदान करते हुए",
+   "effective_en": "Joining immediately without availing transit period",
+   "notifications": [],
+   "dept_list": [
+    "Home Department (Bihar Home Guards)"
+   ]
+  },
+  {
+   "date": "2026-8-17",
+   "date_display": "17 Aug 2026",
    "file": "996_2_2026.pdf",
    "number": "996",
    "pages": 2,
@@ -6459,6 +6490,563 @@
    "notifications": [],
    "dept_list": [
     "Energy Department"
+   ]
+  },
+  {
+   "date": "2026-8-14",
+   "date_display": "14 Aug 2026",
+   "file": "993_2_2026.pdf",
+   "number": "993",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Governor's Secretariat / Parliamentary Affairs Department",
+   "department_hi": "राज्यपाल सचिवालय / संसदीय कार्य विभाग",
+   "title_hi": "बिहार विधानसभा उपचुनाव 2026 के नवनिर्वाचित सदस्य को शपथ दिलाने हेतु प्राधिकृत व्यक्ति की नियुक्ति।",
+   "title_en": "Appointment of authorized person to administer oath to newly elected member of Bihar Legislative Assembly Bye-Election 2026.",
+   "summary_hi": [
+    "बिहार के राज्यपाल लेफ्टिनेंट जनरल सैयद अता हसनैन ने भारतीय संविधान के अनुच्छेद 188 के तहत प्रद शक्तियों का प्रयोग करते हुए एक आदेश जारी किया है।",
+    "इस आदेश के तहत बिहार विधानसभा के अध्यक्ष श्री प्रेम कुमार को वह व्यक्ति नियुक्त किया गया है, जिनके समक्ष बांकीपुर विधानसभा निर्वाचन क्षेत्र संख्या-182 से बिहार विधानसभा उपचुनाव, 2026 के तहत निर्वाचित सदस्य अपना स्थान ग्रहण करने से पहले शपथ या प्रतिज्ञान करेंगे।",
+    "यह अधिसूचना राज्यपाल के आदेश से और उनके प्राधिकार से 13 अगस्त 2026 को प्रकाशित की गई है, जबकि राज्यपाल द्वारा यह आदेश 12 अगस्त 2026 को दिया गया था।"
+   ],
+   "summary_en": [
+    "The Governor of Bihar, Lt Gen Syed Ata Hasnain, exercising powers conferred under Article 188 of the Constitution of India, has issued an order regarding the administration of oath for a newly elected member.",
+    "Under this order, Shri Prem Kumar, Speaker of the Bihar Legislative Assembly, has been appointed as the person before whom the member elected from Assembly Constituency No. 182-Bankipur in the Bihar Legislative Assembly Bye-Election, 2026, shall make and subscribe an oath or affirmation before taking his seat.",
+    "The order was issued by the Governor of Bihar on 12th August 2026 and published for general information by the Government of Bihar on 13th August 2026."
+   ],
+   "effective_hi": "यह आदेश दिनांक 12.08.2026 से प्रभावी है।",
+   "effective_en": "This order is effective from 12.08.2026.",
+   "notifications": [],
+   "dept_list": [
+    "Governor's Secretariat / Parliamentary Affairs Department"
+   ]
+  },
+  {
+   "date": "2026-8-14",
+   "date_display": "14 Aug 2026",
+   "file": "992_2_2026.pdf",
+   "number": "992",
+   "pages": 1,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Art, Culture and Youth Department",
+   "department_hi": "कला एवं संस्कृति विभाग",
+   "title_hi": "पुरातत्व निदेशालय के अंतर्गत 12 तकनीकी पदों पर संविदा नियोजन की स्वीकृति",
+   "title_en": "Approval for contractual appointment on 12 technical posts under Directorate of Archaeology",
+   "summary_hi": [
+    "कला एवं संस्कृति विभाग, बिहार के अंतर्गत पुरातत्व निदेशालय में पूर्व से स्वीकृत कुल 16 तकनीकी पदों के विरुद्ध 12 पदों पर संविदा के आधार पर नियोजन की स्वीकृति प्रदान की गई है।",
+    "यह संविदा नियोजन 11 महीने अथवा नियमित नियुक्ति होने तक, जो भी पहले हो, के लिए किया जाएगा।",
+    "इस प्रस्ताव को दिनांक 05 अगस्त 2026 को संपन्न मंत्रिपरिषद की बैठक में मद संख्या-02 के तहत स्वीकृति प्राप्त हुई है।"
+   ],
+   "summary_en": [
+    "Approval has been granted for the contractual appointment on 12 posts out of a total of 16 previously sanctioned technical posts under the Directorate of Archaeology, Art, Culture and Youth Department, Bihar.",
+    "This contractual appointment will be for a period of 11 months or until regular appointment is made, whichever is earlier.",
+    "This proposal received approval in the Council of Ministers meeting held on August 05, 2026, under agenda item number 02."
+   ],
+   "effective_hi": "यह संकल्प मंत्रिपरिषद की स्वीकृति के उपरांत 13 अगस्त 2026 को जारी किया गया है।",
+   "effective_en": "This resolution has been issued on 13 August 2026 following the approval of the Council of Ministers.",
+   "notifications": [],
+   "dept_list": [
+    "Art, Culture and Youth Department"
+   ]
+  },
+  {
+   "date": "2026-8-14",
+   "date_display": "14 Aug 2026",
+   "file": "991_2_2026.pdf",
+   "number": "991",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Labour Resources and Migrant Workers' Welfare Department",
+   "department_hi": "श्रम संसाधन एवं प्रवासी श्रमिक कल्याण विभाग",
+   "title_hi": "बिहार में ट्रेड यूनियन सदस्यता सत्यापन हेतु प्राधिकारी नियुक्त",
+   "title_en": "Authorities Appointed for Trade Union Membership Verification in Bihar",
+   "summary_hi": [
+    "श्रम संसाधन एवं प्रवासी श्रमिक कल्याण विभाग द्वारा औद्योगिक संबंध संहिता, 2020 की धारा 14 और औद्योगिक संबंध (बिहार) नियमावली, 2026 के नियम 17 के उप-नियम (1) के तहत अधिसूचना जारी की गई है।",
+    "बिहार के राज्यपाल ने ट्रेड यूनियन की सदस्यता के सत्यापन के उद्देश्य से अपर श्रम आयुक्त और सभी संयुक्त श्रम आयुक्तों को सत्यापन प्राधिकारी के रूप में नियुक्त किया है।",
+    "विभाग के सचिव, प्रधान सचिव या अपर मुख्य सचिव किसी भी औद्योगिक प्रतिष्ठान में पंजीकृत ट्रेड यूनियनों के सत्यापन के लिए अपर श्रम आयुक्त या किसी संयुक्त श्रम आयुक्त को नामित कर सकेंगे।"
+   ],
+   "summary_en": [
+    "The Labour Resources and Migrant Workers' Welfare Department has issued a notification under Section 14 of the Industrial Relations Code, 2020 and sub-rule (1) of Rule 17 of the Industrial Relations (Bihar) Rules, 2026.",
+    "The Governor of Bihar has appointed the Additional Labour Commissioner and all Joint Labour Commissioners as Verification Authorities for the purpose of verifying trade union membership.",
+    "The Secretary, Principal Secretary, or Additional Chief Secretary of the department will be able to nominate an Additional Labour Commissioner or any Joint Labour Commissioner for the verification of registered trade unions in any industrial establishment."
+   ],
+   "effective_hi": "यह अधिसूचना बिहार राजपत्र में प्रकाशन की तिथि से प्रवृत्त होगी।",
+   "effective_en": "This notification will come into force from the date of its publication in the Bihar Gazette.",
+   "notifications": [],
+   "dept_list": [
+    "Labour Resources and Migrant Workers' Welfare Department"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "990_2_2026.pdf",
+   "number": "990",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Finance Department",
+   "department_hi": "वित्त विभाग",
+   "title_hi": "सामान्य भविष्य निधि पर जुलाई से सितंबर 2026 तक ब्याज दर निर्धारित",
+   "title_en": "Interest rate on General Provident Fund fixed for July to September 2026",
+   "summary_hi": [
+    "वित्त विभाग ने संकल्प संख्या वि0(पी0एन0बी0एफ0कु0व्या0)-20/2021-804(प्रेस) के माध्यम से वित्तीय वर्ष 2026-27 के लिए सामान्य भविष्य निधि तथा उसी प्रकार की अन्य फंड के अभिदाताओं की कुल जमा राशि पर ब्याज दर निर्धारित की है।",
+    "भारत सरकार के वित्त मंत्रालय, आर्थिक कार्य विभाग द्वारा जारी संकल्प के अनुरूप, राज्य सरकार ने निर्णय लिया है कि सामान्य भविष्य निधि और अन्य सदृश निधि में अभिदाताओं की संचित राशि पर दिनांक 01 जुलाई, 2026 से 30 सितंबर, 2026 तक की अवधि के लिए ब्याज दर 7.1 प्रतिशत होगी।",
+    "पटना उच्च न्यायालय, बिहार विधान परिषद और बिहार विधानसभा के अधिकारियों एवं कर्मचारियों के अंशदान की राशि पर ब्याज की इस दर के निर्धारण के संबंध में संबंधित प्राधिकार द्वारा अनुमोदन प्राप्त कर आदेश निर्गत किया जाएगा।"
+   ],
+   "summary_en": [
+    "The Finance Department, through resolution number Fin(P&F-Pen/Int)-20/2021-804(Press), has determined the interest rate on total deposits of subscribers of the General Provident Fund and similar other funds for the financial year 2026-27.",
+    "In accordance with the resolution issued by the Ministry of Finance, Department of Economic Affairs, Government of India, the State Government has decided that the interest rate on the accumulated balance of subscribers in the General Provident Fund and other similar funds shall be 7.1 percent for the period from 01 July, 2026 to 30 September, 2026.",
+    "Regarding the determination of this interest rate on the contribution amounts of officers and employees of the Patna High Court, Bihar Legislative Council, and Bihar Legislative Assembly, orders will be issued by the respective offices/secretariats after obtaining approval from the Hon'ble Chief Justice, Patna High Court, Hon'ble Chairman, Bihar Legislative Council, or Hon'ble Speaker, Bihar Legislative Assembly respectively."
+   ],
+   "effective_hi": "यह दर 01 जुलाई, 2026 से 30 सितंबर, 2026 तक प्रभावी होगी।",
+   "effective_en": "This rate will be effective from 01 July, 2026 to 30 September, 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Finance Department"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "989_2_2026.pdf",
+   "number": "989",
+   "pages": 1,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Law Department",
+   "department_hi": "विधि विभाग",
+   "title_hi": "बिहार सरकार ने न्यायिक अधिकारी के स्थानांतरण अधिसूचना में संशोधन किया",
+   "title_en": "Bihar Government amends notification regarding transfer of judicial officer",
+   "summary_hi": [
+    "विधि विभाग, बिहार, पटना द्वारा पूर्व में निर्गत अधिसूचना संख्या-6513/जे दिनांक 11-08-2026 के प्राधिकृत अंग्रेजी पाठ की कंडिका-1 में अंकित तालिका के क्रम संख्या-3 में संशोधन किया गया है।",
+    "इसके तहत कॉलम-III में अंकित \"Sri Thakur Aman Kumar, District & Additional Sessions Judge, Gaya\" के स्थान पर \"Sri Thakur Aman Kumar, District & Additional Sessions Judge, Purnea\" पढ़ा जाए।",
+    "इस अधिसूचना के अलावा उक्त मूल अधिसूचना की शेष कंडिकाएं यथावत रहेंगी।"
+   ],
+   "summary_en": [
+    "The Law Department, Government of Bihar, Patna has issued a corrigendum to amend the authorized English text of the previously issued notification no. 6513/J dated 11-08-2026.",
+    "Accordingly, in serial number 3 of the table in paragraph-1, column-III, the text \"Sri Thakur Aman Kumar, District & Additional Sessions Judge, Gaya\" shall be read as \"Sri Thakur Aman Kumar, District & Additional Sessions Judge, Purnea\".",
+    "All other paragraphs of the said original notification shall remain unchanged."
+   ],
+   "effective_hi": "यह शुद्धि-पत्र 13 अगस्त 2026 से प्रभावी है।",
+   "effective_en": "This corrigendum is effective from 13 August 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Law Department"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "988_2_2026.pdf",
+   "number": "988",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Transport Department",
+   "department_hi": "परिवहन विभाग",
+   "title_hi": "बिहार लोक सेवा आयोग की परीक्षा के आधार पर आठ अपर जिला परिवहन अधिकारियों की नियुक्ति",
+   "title_en": "Appointment of eight Additional District Transport Officers based on Bihar Public Service Commission exam",
+   "summary_hi": [
+    "बिहार परिवहन सेवा के अंतर्गत बिहार लोक सेवा आयोग की एकीकृत 70वीं संयुक्त प्रतियोगिता परीक्षा के आधार पर आठ उम्मीदवारों को अपर जिला परिवहन अधिकारी एवं समकक्ष पद पर औपबंधिक रूप से परीक्षा्यमान (probationer) रूप में नियुक्त किया गया है।",
+    "चयनित उम्मीदवारों में त्रिपुलारी कुमार, वैभव रत्न, दिव्या कुमारी, श्वेता कुमारी, अमन राज, मनोज कुमार, शुभकर कुमार और प्रत्यय अमृत शामिल हैं। सभी नवनियुक्त अधिकारियों की परीक्षा अवधि एक वर्ष की होगी।",
+    "यह नियुक्ति शपथ-पत्र, सत्यापन प्रपत्र और पुलिस सत्यापन रिपोर्ट के अनुकूल प्राप्त होने की प्रत्याशा में की जा रही है। इन कर्मियों पर नई अंशदायी पेंशन योजना (NPS) लागू होगी और सभी उम्मीदवारों को 13 अगस्त 2026 को अपना योगदान समर्पित करने का निर्देश दिया गया है।"
+   ],
+   "summary_en": [
+    "Under the Bihar Transport Service, eight candidates have been provisionally appointed as Additional District Transport Officers and equivalent posts as probationers on the basis of the Integrated 70th Combined Competitive Examination conducted by the Bihar Public Service Commission.",
+    "The selected candidates include Tripurari Kumar, Vaibhav Ratna, Divya Kumari, Shweta Kumari, Aman Raj, Manoj Kumar, Shubhkar Kumar, and Pratyay Amrit. The probation period for all newly appointed officers will be one year.",
+    "This appointment is made in anticipation of favourable affidavits, verification forms, and police verification reports. The New Contributory Pension Scheme (NPS) will apply to these personnel, and all candidates have been directed to submit their joining on 13 August 2026."
+   ],
+   "effective_hi": "सभी उम्मीदवारों को दिनांक 13 अगस्त 2026 को अपना योगदान समर्पित करने का निर्देश दिया गया है।",
+   "effective_en": "All candidates are directed to submit their joining on 13 August 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Transport Department"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "987_2_2026.pdf",
+   "number": "987",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Patna High Court",
+   "department_hi": "पटना उच्च न्यायालय",
+   "title_hi": "पटना उच्च न्यायालय ने नियमित मजदूर के लिए नई सेवा शर्तों और नियमों में किया संशोधन",
+   "title_en": "Patna High Court amends rules for recruitment and service conditions of regular mazdoors",
+   "summary_hi": [
+    "पटना उच्च न्यायालय ने भारत के संविधान के अनुच्छेद 229 के खंड (2) द्वारा प्रदत्त शक्तियों का उपयोग करते हुए, पटना उच्च न्यायालय अधिकारी और कर्मचारी (भर्ती, नियुक्ति, पदोन्नति और सेवा की अन्य शर्तें एवं आचरण) नियम, 2021 में संशोधन किया है।",
+    "इस संशोधन को 'पटना उच्च न्यायालय अधिकारी और कर्मचारी (भर्ती, नियुक्ति, पदोन्नति और सेवा की अन्य शर्तें एवं आचरण) (14वां संशोधन) नियम, 2026' कहा गया है।",
+    "संशोधन के तहत नियम 6 की उप-नियम (H) 13 को प्रतिस्थापित किया गया है, जिसके अंतर्गत 'नियमित मजदूर (समूह-ग)' के पदों के लिए सीधी भर्ती (60 प्रतिशत) और 'पटना उच्च न्यायालय न्यायाधीश घरेलू सहायता (संशोधित) योजना, 2025' के तहत चयन (40 प्रतिशत) का प्रावधान किया गया है। सीधी भर्ती के लिए न्यूनतम शैक्षणिक योग्यता मान्यता प्राप्त बोर्ड से 8वीं पास और अधिकतम योग्यता इंटरमीडिएट (12वीं पास) निर्धारित की गई है, साथ ही साइकिल चलाने का ज्ञान, जीवन कौशल में दक्षता, लिखित परीक्षा, कौशल परीक्षा और साक्षात्कार अनिवार्य किया गया है।"
+   ],
+   "summary_en": [
+    "Exercising powers conferred by Clause (2) of Article 229 of the Constitution of India, the Acting Chief Justice of the High Court of Judicature at Patna has made amendments to the Patna High Court Officers and Staff (Recruitment, Appointment, Promotion and other Conditions of Service and Conduct) Rules, 2021.",
+    "These rules are called the Patna High Court Officers and Staff (Recruitment, Appointment, Promotion and other Conditions of Service and Conduct) (14th Amendment) Rules, 2026.",
+    "Under this amendment, Rule 6, Sub-rule (H) 13 has been substituted to provide for Regular Mazdoor (Group-C) posts through Direct Recruitment for 60% of the sanctioned strength (requiring 8th pass minimum, 12th pass maximum, cycling knowledge, life skill proficiency, written test, skill test, and interview) and 40% by selection/recommendation in terms of 'The Patna High Court Judges' Domestic Help (Modified) Scheme, 2025' requiring a minimum of 8th pass."
+   ],
+   "effective_hi": "यह तत्काल प्रभाव से लागू होगा और संशोधन से पहले तथा बाद में उत्पन्न रिक्तियों पर लागू होगा।",
+   "effective_en": "It shall come into force with immediate effect and shall apply to such vacancies accrued before and after the amendment.",
+   "notifications": [],
+   "dept_list": [
+    "Patna High Court"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "986_2_2026.pdf",
+   "number": "986",
+   "pages": 16,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Law Department",
+   "department_hi": "विधि विभाग",
+   "title_hi": "बिहार में जुआ और ऑनलाइन सट्टेबाजी पर प्रतिबंध लगाने हेतु नया अधिनियम प्रवृत्त",
+   "title_en": "New Act Enacted to Prohibit Gambling and Online Betting in Bihar",
+   "summary_hi": [
+    "बिहार सरकार के विधि विभाग ने बिहार विधानमंडल द्वारा पारित और राज्यपाल द्वारा 11 अगस्त 2026 को अनुमोदित 'बिहार जुआ (प्रतिषेध) अधिनियम, 2026' को राजपत्र में प्रकाशित किया है। यह अधिनियम संपूर्ण बिहार राज्य में लागू होता है और इसका उद्देश्य राज्य के भीतर जुआ खेलने, सामान्य जुआघरों के संचालन तथा उससे संबंधित या अनुषंगियों विषयों पर प्रतिबंध लगाना है।",
+    "अधिनियम के तहत सार्वजनिक स्थानों पर जुआ खेलने, सामान्य जुआघर चलाने या उसका प्रबंधन करने, ऑनलाइन जुआ खेलने और जुआ गतिविधियों के लिए बैंक खातों या डिजिटल वॉलेट का उपयोग करने पर कड़े दंड और कारावास का प्रावधान किया गया है। इसके अतिरिक्त, वर्ष 1867 के सार्वजनिक जुआ अधिनियम (बंगाल अधिनियम 2, 1867) को बिहार राज्य के संबंध में निरस्त कर दिया गया है।",
+    "सूची 'ए' में बैकारेट, रूलेट, स्लॉट्स, केनो और फ्लश/ब्रैग जैसे कई खेलों को 'भाग्य के खेल' के रूप में स्पष्ट रूप से परिभाषित और निर्दिष्ट किया गया है। साथ ही, पुलिस अधिकारियों को प्रवेश, तलाशी, जब्ती और खाते फ्रीज करने की विशेष शक्तियां प्रदान की गई हैं।"
+   ],
+   "summary_en": [
+    "The Law Department of the Government of Bihar has published the 'Bihar Gambling (Prohibition) Act, 2026' in the Official Gazette, which was passed by the Bihar Legislature and approved by the Governor on August 11, 2026. This Act extends to the whole State of Bihar and provides for prohibiting gambling, the keeping of common gambling houses, and connected or incidental matters within the State.",
+    "The Act prescribes stringent penalties and imprisonment for offences such as gambling in public places, keeping or managing common gambling houses, indulging in online gambling, and making bank accounts or digital wallets available for gambling purposes. Additionally, the Public Gambling Act, 1867 (Bengal Act 2 of 1867) in its application to the State of Bihar stands repealed.",
+    "Schedule 'A' explicitly defines and lists various games such as Baccarat, Roulette, Slots, Keno, and Flush/Brag as 'games of chance'. Furthermore, specific powers of entry, search, seizure, and freezing of accounts have been granted to police officers."
+   ],
+   "effective_hi": "यह राजपत्र में प्रकाशन की तिथि से प्रवृत्त होगा।",
+   "effective_en": "It shall come into force on the date of its publication in the Official Gazette.",
+   "notifications": [],
+   "dept_list": [
+    "Law Department"
+   ]
+  },
+  {
+   "date": "2026-8-13",
+   "date_display": "13 Aug 2026",
+   "file": "985_2_2026.pdf",
+   "number": "985",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Home Department (Police Branch)",
+   "department_hi": "गृह विभाग (पुलिस शाखा)",
+   "title_hi": "बिहार में सीबीआई जांच हेतु दिल्ली विशेष पुलिस स्थापना को सहमति प्रदान",
+   "title_en": "Consent granted to Delhi Special Police Establishment for CBI investigation in Bihar",
+   "summary_hi": [
+    "बिहार के राज्यपाल द्वारा दिल्ली विशेष पुलिस स्थापना अधिनियम, 1946 की धारा-6 के तहत प्रदत्त शक्तियों का प्रयोग करते हुए और इस विषय से संबंधित सभी पुरानी अधिसूचनाओं का अतिक्रमण करते हुए संपूर्ण बिहार राज्य में दिल्ली विशेष पुलिस स्थापना के सदस्यों को अन्वेषण करने की सहमति प्रदान की गई है।",
+    "यह सहमति भारत सरकार, उसके अधीनस्थ स्थानीय प्राधिकरणों, अथवा भारत सरकार के स्वामित्व या नियंत्रण वाले निगमों, कंपनियों या बैंकों से संबंधित मामलों में भारतीय न्याय संहिता 2023, भारतीय नागरिक सुरक्षा संहिता 2023, भारतीय साक्ष्य अधिनियम 2023, सूचना प्रौद्योगिकी अधिनियम 2000 और साइबर अपराध के मामलों में अन्वेषण के लिए दी गई है।",
+    "परंतु यदि ऐसे अपराध बिहार सरकार के कार्यों से संबंधित नियुक्त लोक सेवकों, बिहार सरकार के स्वामित्व व नियंत्रण वाले निगम, कंपनी, बैंक या बिहार सरकार से वित्तीय सहायता प्राप्त संस्थानों के नियुक्त व्यक्तियों से जुड़े हों, तो दिल्ली विशेष पुलिस स्थापना द्वारा अन्वेषण के लिए बिहार सरकार की पूर्व सहमति प्राप्त करना अनिवार्य होगा और राज्य सरकार प्रत्येक मामले पर विचार कर निर्णय लेगी।"
+   ],
+   "summary_en": [
+    "The Governor of Bihar, exercising powers conferred by section-6 of the Delhi Special Police Establishment Act, 1946, and superseding all previous notifications on the subject, has granted consent to the members of the Delhi Special Police Establishment to exercise investigation powers and jurisdiction throughout the entire State of Bihar.",
+    "This consent covers offences under the Bharatiya Nyaya Sanhita 2023, Bharatiya Nagarik Suraksha Sanhita 2023, Bharatiya Sakshya Adhiniyam 2023, Information Technology Act 2000, and cybercrime cases involving the Government of India, local authorities subordinate to it, or corporations, companies, and banks owned or controlled by the Government of India.",
+    "However, if the offences involve public servants appointed in connection with the affairs of the Government of Bihar, or persons appointed in institutions owned, controlled, or receiving financial assistance from the Government of Bihar, obtaining prior consent of the Government of Bihar shall be mandatory, and the State Government shall decide on a case-to-case basis upon receiving a proposal."
+   ],
+   "effective_hi": "यह अधिसूचना 11 अगस्त 2026 से प्रभावी है।",
+   "effective_en": "This notification is effective from 11th August 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Home Department (Police Branch)"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "984_2_2026.pdf",
+   "number": "984",
+   "pages": 3,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Prohibition, Excise and Registration Department",
+   "department_hi": "मद्य निषेध, उत्पाद एवं निबंध विभाग",
+   "title_hi": "बिहार में तीसरे चरण के तहत 91 निबंध कार्यालयों में पेपरलेस दस्तावेजों का पंजीकरण 17 अगस्त 2026 से लागू",
+   "title_en": "Paperless document registration implemented in 91 registration offices under phase 3 in Bihar from August 17, 2026",
+   "summary_hi": [
+    "राज्य सरकार द्वारा निबंध की वर्तमान प्रक्रिया को अधिक जनउन्मुख और पूरी तरह पेपरलेस बनाने के उद्देश्य से विभागीय अधिसूचना संख्या-4219 दिनांक 11-07-2026 के द्वारा 'बिहार निबंध नियमावली, 2026' लागू की गई है।",
+    "जनता की सुविधा को ध्यान में रखते हुए इस नियमावली को चरणबद्ध तरीके से लागू किया जा रहा है। प्रथम चरण में 10 निबंध कार्यालयों में और द्वितीय चरण में 40 निबंध कार्यालयों में पेपरलेस दस्तावेजों का पंजीकरण लागू किया जा चुका है।",
+    "तृतीय चरण के तहत दिनांक 17-08-2026 से कुल 91 जिला निबंध कार्यालयों और उप निबंध कार्यालयों (जैसे कटिहार, दरभंगा, मुजफ्फरपुर, पटना, गया, पूर्णिया आदि) में पेपरलेस दस्तावेज पंजीकरण व्यवस्था शुरू की जा रही है।"
+   ],
+   "summary_en": [
+    "To make the registration process more citizen-friendly and completely paperless, the state government implemented the 'Bihar Registration Rules, 2026' via departmental notification no. 4219 dated 11-07-2026.",
+    "Keeping public convenience in mind, these rules are being implemented in a phased manner. Paperless document registration has already been implemented in 10 registration offices in the first phase and 40 registration offices in the second phase.",
+    "Under the third phase, the paperless document registration system is being implemented from August 17, 2026, across a total of 91 district and sub-registration offices including Katihar, Darbhanga, Muzaffarpur, Patna, Gaya, Purnia, and others."
+   ],
+   "effective_hi": "यह अधिसूचना निर्गत की तिथि 11 अगस्त 2026 से प्रवृत्त होगी।",
+   "effective_en": "This notification shall come into force from the date of its issuance, 11 August 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Prohibition, Excise and Registration Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "982_2_2026.pdf",
+   "number": "982",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Road Construction Department",
+   "department_hi": "पथ निर्माण विभाग",
+   "title_hi": "बिहार राज्य सड़क विकास निगम और पुल निर्माण निगम के लिए ऋण और सरकारी गारंटी स्वीकृत",
+   "title_en": "Loan and Government Guarantee Approved for Road Development and Bridge Construction Corporations in Bihar",
+   "summary_hi": [
+    "पथ निर्माण विभाग के अधीन स्वीकृत योजनाओं के समयबद्ध और सफल क्रियान्वयन के लिए, बिहार स्टेट रोड डेवलपमेंट कॉरपोरेशन लिमिटेड (BSRDCL) और बिहार राज्य पुल निर्माण निगम लिमिटेड (BRPNNL) को वित्तीय संस्थानों से ऋण लेने के लिए प्राधिकृत किया गया है।",
+    "इसके तहत BSRDCL के लिए अधिकतम 15,000 करोड़ रुपये और BRPNNL के लिए अधिकतम 6,000 करोड़ रुपये तक का ऋण राज्य सरकार की गारंटी पर विभिन्न वित्तीय संस्थानों और बैंकों से प्राप्त किया जाएगा, बशर्ते योजनाओं की लागत राशि 50 करोड़ रुपये से अधिक हो और वे किसी अन्य वित्तीय संस्था से वित्त पोषित न हों।",
+    "ऋण की शर्तों के अनुसार, ब्याज दर फ्लोटिंग (एक वर्ष के लिए निश्चित) होगी, मॉरेटोरियम अवधि 3 वर्ष की होगी, और ऋण वापसी की अधिकतम अवधि 25 वर्ष होगी जिसमें एक वर्ष का निर्माण के दौरान ब्याज (IDC) भी शामिल है।",
+    "ऋण और ब्याज की समय पर वापसी बिहार पथ उपयोगकर्ता शुल्क नियम 2026 के तहत पथों और संरचनाओं पर वसूले जाने वाले उपयोगकर्ता शुल्क की राशि से की जाएगी, तथा गारंटी शुल्क वित्त विभाग की अधिसूचना संख्या 1267 दिनांक 23 जुलाई 2025 के अनुसार देय होगा।"
+   ],
+   "summary_en": [
+    "For the timely and successful execution of approved schemes under the Road Construction Department, Bihar State Road Development Corporation Limited (BSRDCL) and Bihar State Bridge Construction Corporation Limited (BRPNNL) have been authorized to raise loans from financial institutions.",
+    "Under this, BSRDCL is authorized to raise a maximum loan of up to Rs. 15,000 crores and BRPNNL up to Rs. 6,000 crores with state government guarantee from various financial institutions and banks, provided the project cost exceeds Rs. 50 crores and is not funded by any other financial institution.",
+    "As per the loan conditions, the interest rate will be floating (fixed for one year), the moratorium period will be 3 years, and the maximum repayment period will be 25 years, including one year of Interest During Construction (IDC).",
+    "The timely repayment of the loan and interest will be made from user fee collections on roads and structures under the Bihar Road User Fee (Determination and Collection) Rules 2026, and a guarantee fee will be deposited in the state treasury as per Finance Department notification dated 23 July 2025."
+   ],
+   "effective_hi": "संकल्प निर्गत होने की तिथि 6 जुलाई 2026 से प्रभावी है।",
+   "effective_en": "Effective from the date of issuance of the resolution, which is 6 July 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Road Construction Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "981_2_2026.pdf",
+   "number": "981",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Social Welfare Department",
+   "department_hi": "समाज कल्याण विभाग",
+   "title_hi": "बिहार के विभिन्न गृहों में सुरक्षा के लिए 330 गृह रक्षकों की तैनाती को मंजूरी",
+   "title_en": "Approval for deployment of 330 Home Guards for security in various homes of Bihar",
+   "summary_hi": [
+    "बिहार सरकार के समाज कल्याण निदेशालय के अंतर्गत संचालित और निकट भविष्य में संचालित होने वाले कुल 33 इसके तहत 23 प्रेक्षण गृह (बालक), 01 प्रेक्षण गृह (बालिका), 01 विशेष गृह और 09 सुरक्षित स्थानों में सुरक्षा की दृष्टि से कुल 330 गृह रक्षकों को रखे जाने का निर्णय लिया गया है।",
+    "इस व्यवस्था के लिए कुल 14,53,35,960 रुपये (चौदह करोड़ तिरेपन लाख पैंतीस हजार नौ सौ साठ रुपये) मात्र के वार्षिक व्यय की स्वीकृति प्रदान की गई है।",
+    "गृह रक्षकों का मानदेय गृह विभाग, बिहार सरकार द्वारा समय-समय पर निर्धारित मानदेय के अनुरूप देय होगा तथा उनके मानदेय का भुगतान संबंधित बजट उपशीर्षों से किया जाएगा।",
+    "इस प्रस्ताव पर मंत्रिपरिषद की स्वीकृति दिनांक 05-08-2026 को प्राप्त हुई है और यह आदेश संकल्प निर्गत होने की तिथि से प्रभावी होगा।"
+   ],
+   "summary_en": [
+    "A total of 330 Home Guards will be deployed for security purposes across 23 Observation Homes (Boys), 01 Observation Home (Girls), 01 Special Home, and 09 Safe Places operated or to be operated in the near future under the Directorate of Social Welfare, Government of Bihar.",
+    "An annual expenditure of Rs. 14,53,35,960 (Fourteen Crore Fifty-Three Lakh Thirty-Five Thousand Nine Hundred Sixty Rupees) has been sanctioned for this purpose.",
+    "The honorarium for the Home Guards will be payable according to the rates determined from time to time by the Home Department, Government of Bihar, and payments will be made from available budgetary provisions under the relevant head.",
+    "The proposal received Cabinet approval on 05-08-2026, and this order shall be effective from the date of issue of the resolution."
+   ],
+   "effective_hi": "यह आदेश संकल्प निर्गत होने की तिथि से प्रभावी होगा।",
+   "effective_en": "This order shall be effective from the date of issue of the resolution.",
+   "notifications": [],
+   "dept_list": [
+    "Social Welfare Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "980_2_2026.pdf",
+   "number": "980",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Finance Department",
+   "department_hi": "वित्त विभाग",
+   "title_hi": "बिहार में नई योजनाओं की समीक्षा के लिए स्कीम स्क्रीनिंग समिति के गठन और नियमों में संशोधन",
+   "title_en": "Modification of rules and exemption criteria for Scheme Screening Committee reviewing new projects in Bihar",
+   "summary_hi": [
+    "बिहार सरकार के वित्त विभाग द्वारा राज्य में नई प्रस्तावित योजनाओं की समीक्षा के लिए विकास आयुक्त की अध्यक्षता में गठित 'स्कीम स्क्रीनिंग समिति' के संबंध में एक महत्वपूर्ण संकल्प जारी किया गया है। इस समिति का कार्यकाल वित्त विभाग के संकल्प दिनांक 09-04-2026 द्वारा पहले ही 31-03-2027 तक विस्तारित किया जा चुका है।",
+    "नवीन निर्णय के अनुसार, आपदा से संबंधित योजनाओं, विधि-व्यवस्था से संबंधित योजनाओं, पटना राजधानी क्षेत्र में मुख्य भवन, सचिवालय, मुख्यमंत्री कार्यालय, सरकारी आवासों के जीर्णोद्धार, उन्नयन, नव-निर्माण, फर्नीचर, विद्युतीकरण, उद्यान और मूर्ति निर्माण से जुड़े भवन निर्माण विभाग के कार्यों, तथा उपर्युक्त मूल योजनाओं की सहायक योजनाओं को स्कीम स्क्रीनिंग समिति की समीक्षा से मुक्त कर दिया गया है।",
+    "साथ ही, ₹50 लाख तक की कुल अनुमानित लागत वाली नई योजनाओं को भी इस समिति की समीक्षा से छूट दी गई है, बशर्ते एक ही प्रकृति की योजनाओं को छोटे टुकड़ों में विभाजित न किया गया हो। विधि-व्यवस्था के संधारण हेतु थाना भवन का निर्माण भी इसमें शामिल है।",
+    "इन छूट प्राप्त श्रेणियों को छोड़कर ₹15 करोड़ तक की अन्य सभी नई योजनाएं स्कीम स्क्रीनिंग समिति के समक्ष रखी जाएंगी। ₹5 करोड़ तक के प्रस्ताव विभागीय स्थायी वित्त समिति की अनुशंसा और सचिव के अनुमोदन के बाद तथा ₹5 करोड़ से ₹15 करोड़ तक के प्रस्ताव मंत्री के अनुमोदन के साथ समिति के समक्ष प्रस्तुत किए जाएंगे।"
+   ],
+   "summary_en": [
+    "The Finance Department of the Government of Bihar has issued a resolution regarding the 'Scheme Screening Committee', chaired by the Development Commissioner, to review new proposed schemes in the state. The tenure of this committee was earlier extended up to 31-03-2027 vide resolution dated 09-04-2026.",
+    "According to the new decision, certain categories of schemes are exempted from review and recommendation by the Scheme Screening Committee. These include disaster-related schemes, law and order-related schemes, and specific Building Construction Department works in the Patna capital region such as public buildings, Chief Minister's office, secretariat buildings, government residences, renovation, electrical works, furniture, and statue construction, along with their supporting schemes.",
+    "Additionally, new schemes with an estimated total cost of up to ₹50.00 lakh are exempted, provided schemes of the same nature are not split into smaller parts. Construction of police station buildings for law and order maintenance is also covered.",
+    "Except for the exempted subjects, all other new schemes with an estimated cost of up to ₹15.00 crores must be placed before the committee. Proposals up to ₹5.00 crores require departmental Standing Finance Committee recommendation and Secretary's approval, while those between ₹5.00 crores and ₹15.00 crores require subsequent approval from the departmental Minister as the sanctioning authority."
+   ],
+   "effective_hi": "यह व्यवस्था तत्काल प्रभाव (संकल्प निर्गत होने की तिथि) से दिनांक 31-03-2027 तक की विस्तारित अवधि में प्रभावी रहेगी।",
+   "effective_en": "This arrangement shall remain effective with immediate effect (from the date of issuance of the resolution) for the extended period up to 31-03-2027.",
+   "notifications": [],
+   "dept_list": [
+    "Finance Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "979_2_2026.pdf",
+   "number": "979",
+   "pages": 6,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Cooperative Department",
+   "department_hi": "सहकारिता विभाग",
+   "title_hi": "बिहार में प्राथमिक सब्जी उत्पादक सहकारी समितियों के प्रबंधन समिति चुनाव का कार्यक्रम जारी",
+   "title_en": "Election schedule announced for managing committees of primary vegetable producer cooperative societies in Bihar",
+   "summary_hi": [
+    "बिहार राज्य निर्वाचन प्राधिकरण द्वारा बिहार सहकारिता अधिनियम 1935 और बिहार राज्य निर्वाचन प्राधिकरण अधिनियम 2008 के प्रावधानों के तहत राज्य के विभिन्न जिलों में स्थित प्राथमिक सब्जी उत्पादक सहकारी समितियों लिमिटेड की प्रबंधन समितियों के चुनाव का विस्तृत कार्यक्रम घोषित किया गया है। यह आदेश सहकारिता विभाग, बिहार सरकार के नियमों और संशोधनों के आलोक में जारी किया गया है।",
+    "घोषित कार्यक्रम के अनुसार, निर्वाचन पदाधिकारी द्वारा फॉर्म-ई 1 में सूचना का प्रकाशन 03 अगस्त 2026 को किया जाएगा। नामांकन पत्र 19 अगस्त 2026 से 20 अगस्त 2026 तक (पूर्वाहन 11 बजे से अपराह्न 3 बजे तक) दाखिल किए जाएंगे। पत्रों की संवीक्षा 21 अगस्त से 22 अगस्त 2026 तक, अभ्यर्थिता वापसी एवं प्रतीक आवंटन 25 अगस्त 2026 को, तथा मतदान एवं मतगणना (यदि आवश्यक हो) 01 सितंबर 2026 को होगी। संपूर्ण निर्वाचन प्रक्रिया 03 सितंबर 2026 तक समाप्त हो जाएगी।",
+    "इस अधिसूचना में सहरसा, दरभंगा, लखीसराय, सीवान, सुपौल, रोहतास, मधुबनी और भोजपुर जिलों के अंतर्गत आने वाली कुल 39 प्राथमिक सब्जी उत्पादक सहकारी समितियों को शामिल किया गया है। चुनाव प्रक्रिया की पारदर्शिता और निष्पक्षता सुनिश्चित करने के लिए ऑनलाइन प्रविष्टि, वीडियोग्राफी, और मॉडल आचार संहिता का कड़ाई से पालन करने के निर्देश दिए गए हैं।"
+   ],
+   "summary_en": [
+    "The Bihar State Election Authority has announced the detailed election schedule for the managing committees of various Primary Vegetable Producer Cooperative Societies Limited across districts in Bihar, pursuant to the provisions of the Bihar Cooperative Societies Act, 1935 and the Bihar State Election Authority Act, 2008.",
+    "According to the notification, publication of notice in Form-E 1 will take place on 03 August 2026. Nominations will be accepted from 19 August to 20 August 2026 (11:00 AM to 03:00 PM), scrutiny will be held on 21 and 22 August 2026, withdrawal of candidature and symbol allotment on 25 August 2026, and polling along with counting of votes (if necessary) on 01 September 2026. The entire election process concludes on 03 September 2026.",
+    "A total of 39 primary vegetable producer cooperative societies located across districts including Saharsa, Darbhanga, Lakhisarai, Siwan, Supaul, Rohtas, Madhubani, and Bhojpur are covered under this election notification. Strict guidelines regarding online data entry, videography, and adherence to the model code of conduct have been issued to ensure a fair and transparent election."
+   ],
+   "effective_hi": "आदेश तत्काल प्रभाव से लागू है और चुनाव कार्यक्रम 03 अगस्त 2026 से 03 सितंबर 2026 के बीच निर्धारित है।",
+   "effective_en": "The order is effective immediately, and the election schedule is set between 03 August 2026 and 03 September 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Cooperative Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "978_2_2026.pdf",
+   "number": "978",
+   "pages": 5,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Bihar State Election Authority",
+   "department_hi": "बिहार राज्य निर्वाचन प्राधिकार",
+   "title_hi": "बिहार के तीन प्राथमिक शहद उत्पादक सहकारी समितियों के प्रबंधन समिति चुनाव की घोषणा",
+   "title_en": "Election announced for managing committees of three primary honey producer cooperative societies in Bihar",
+   "summary_hi": [
+    "बिहार राज्य निर्वाचन प्राधिकार ने बिहार सहकारी समिति अधिनियम 1935 और बिहार राज्य निर्वाचन प्राधिकार अधिनियम 2008 के तहत पटना, अरवल और बेगूसराय जिलों में स्थित तीन प्राथमिक मधुमक्खी पालन एवं शहद उत्पादक सहकारिता समितियों की प्रबंधकारिणी समिति के चुनाव का कार्यक्रम घोषित किया है।",
+    "घोषित कार्यक्रम के अनुसार, निर्वाचन पदाधिकारी द्वारा सूचना का प्रकाशन 03 अगस्त 2026 को किया गया है। नामांकन दाखिल करने की तिथि 19 और 20 अगस्त 2026, संवीक्षा 21 और 22 अगस्त 2026, तथा उम्मीदवारी वापसी और प्रतीक आवंटन 25 अगस्त 2026 को निर्धारित है। यदि आवश्यक हुआ तो मतदान और मतगणना 01 सितंबर 2026 को होगी, और चुनाव प्रक्रिया 03 सितंबर 2026 को समाप्त होगी।",
+    "निर्वाचन प्रक्रिया के दौरान अनुसूचित जाति, अनुसूचित जनजाति, पिछड़े वर्गों, अति पिछड़े वर्गों और महिलाओं के लिए सीटों के आरक्षण से संबंधित विस्तृत दिशा-निर्देश जारी किए गए हैं। साथ ही, चुनाव प्रक्रिया की पारदर्शिता सुनिश्चित करने के लिए ऑनलाइन प्रविष्टियों, दस्तावेजों को अपलोड करने और वीडियोग्राफी के संबंध में कड़े निर्देश दिए गए हैं।"
+   ],
+   "summary_en": [
+    "The Bihar State Election Authority has announced the election schedule for the managing committees of three primary honey producer cooperative societies located in Patna, Arwal, and Begusarai districts under the Bihar Cooperative Societies Act, 1935 and the Bihar State Election Authority Act, 2008.",
+    "According to the notified schedule, the notice was published by the election officer on 03 August 2026. Nomination dates are 19 and 20 August 2026, scrutiny on 21 and 22 August 2026, and withdrawal of candidature/symbol allocation on 25 August 2026. Polling and counting, if necessary, will take place on 01 September 2026, and the election process will conclude on 03 September 2026.",
+    "Detailed guidelines regarding seat reservation for Scheduled Castes, Scheduled Tribes, Backward Classes, Extremely Backward Classes, and women have been mandated during the election process. Strict instructions have also been issued regarding online entries, document uploading on the authority website, and videography to ensure transparency."
+   ],
+   "effective_hi": "यह आदेश तत्काल प्रभाव से लागू है तथा चुनाव कार्यक्रम 03 अगस्त 2026 से 03 सितंबर 2026 तक संचालित होगा।",
+   "effective_en": "This order comes into effect immediately and the election schedule operates from 03 August 2026 to 03 September 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Bihar State Election Authority"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "977_2_2026.pdf",
+   "number": "977",
+   "pages": 10,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Bihar State Election Authority / Cooperative Department",
+   "department_hi": "बिहार राज्य निर्वाचन प्राधिकरण / सहकारिता विभाग",
+   "title_hi": "बिहार राज्य के विभिन्न जिलों में प्राथमिक दूध उत्पादक सहयोग समितियों के प्रबंधन समिति के चुनाव की घोषणा।",
+   "title_en": "Announcement of elections for management committees of primary milk producer cooperative societies in Bihar.",
+   "summary_hi": [
+    "बिहार सहकारिता अधिनियम 1935 और बिहार राज्य निर्वाचन प्राधिकरण अधिनियम 2008 के प्रावधानों के तहत, बिहार राज्य के विभिन्न जिलों में स्थित 62 प्राथमिक दुग्ध उत्पादक सहयोग समितियों के प्रबंधन समिति और अध्यक्ष पदों के लिए चुनाव कार्यक्रम की घोषणा की गई है।",
+    "निर्वाचन प्रक्रिया के तहत 19 अगस्त 2026 से 20 अगस्त 2026 तक नामांकन दाखिल किए जाएंगे, 21 से 22 अगस्त 2026 तक संवीक्षा होगी, 25 अगस्त 2026 को नाम वापसी और प्रतीक आवंटन होगा, तथा आवश्यकता पड़ने पर 1 सितंबर 2026 को सुबह 7:00 बजे से अपराह्न 4:30 बजे तक मतदान एवं मतदान के तुरंत पश्चात मतगणना होगी।",
+    "प्रबंध समिति के चुनाव में आरक्षण के नियमों के तहत अध्यक्ष पद अनारक्षित रहेगा, जबकि अनुसूचित जाति/जनजाति, पिछड़े वर्गों और अति पिछड़े वर्गों के लिए 2-2 पद आरक्षित किए जाएंगे। कुल आरक्षित पद समिति के कुल पदों के 50 प्रतिशत से अधिक नहीं होंगे, और प्रत्येक श्रेणी में 50 प्रतिशत पद महिलाओं के लिए आरक्षित होंगे।"
+   ],
+   "summary_en": [
+    "Under the provisions of the Bihar Cooperative Societies Act, 1935 and the Bihar State Election Authority Act, 2008, an election schedule has been announced for the management committees and presidents of 62 primary milk producer cooperative societies across various districts of Bihar.",
+    "As per the election schedule, nominations can be filed from August 19 to August 20, 2026, scrutiny will take place on August 21-22, 2026, withdrawal and symbol allotment on August 25, 2026, while polling (if necessary) and counting of votes will be held on September 1, 2026, from 7:00 AM to 4:30 PM.",
+    "Reservation rules dictate that the post of president shall remain unreserved, while 2 seats each will be reserved for Scheduled Castes/Tribes, Backward Classes, and Extremely Backward Classes. Total reserved seats shall not exceed 50 percent of the total seats, with up to 50 percent of reserved category seats earmarked for women."
+   ],
+   "effective_hi": "चुनाव कार्यक्रम के अनुसार मतदान की तिथि 01 सितंबर 2026 निर्धारित की गई है तथा आदर्श आचार संहिता चुनाव प्रक्रिया की समाप्ति यानी 03 सितंबर 2026 तक लागू रहेगी।",
+   "effective_en": "According to the election schedule, the polling date is set for September 1, 2026, and the model code of conduct remains in force until the completion of the election process on September 3, 2026.",
+   "notifications": [],
+   "dept_list": [
+    "Bihar State Election Authority / Cooperative Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "976_2_2026.pdf",
+   "number": "976",
+   "pages": 1,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Transport Department",
+   "department_hi": "परिवाहन विभाग",
+   "title_hi": "श्री इश्तियाक अली अंसारी सीवान के जिला परिवहन पदाधिकारी बनाए गए",
+   "title_en": "Shri Istiyak Ali Ansari appointed as District Transport Officer Siwan",
+   "summary_hi": [
+    "बिहार सरकार के परिवहन विभाग द्वारा जारी अधिसूचना के अनुसार, सीवान के जिला पदाधिकारी की अनुशंसा के आलोक में श्री इश्तियाक अली अंसारी, अपर समाहर्ता (लोक शिकायत निवारण) सह-जिला लोक शिकायत निवारण पदाधिकारी, सीवान को उनके दायित्वों के अतिरिक्त सीवान के जिला परिवहन पदाधिकारी के कार्यों के निष्पादन हेतु प्राधिकृत किया गया है।",
+    "मोटर वाहन अधिनियम, 1988 की धारा-213(1) तथा बिहार मोटर वाहन कराधान अधिनियम, 1994 की धारा-3 का प्रयोग करते हुए श्री अली अंसारी को सीवान के जिला परिवहन पदाधिकारी एवं कराधान पदाधिकारी की शक्तियां उनके प्रभार ग्रहण की तिथि से प्रदान की जाती हैं।"
+   ],
+   "summary_en": [
+    "According to the notification issued by the Transport Department of the Government of Bihar, in light of the recommendation of the District Magistrate of Siwan, Shri Istiyak Ali Ansari, Additional Collector (Public Grievance Redressal) cum District Public Grievance Redressal Officer, Siwan, has been authorized to discharge the duties of District Transport Officer, Siwan, in addition to his responsibilities.",
+    "Exercising powers under Section 213(1) of the Motor Vehicles Act, 1988 and Section 3 of the Bihar Motor Vehicles Taxation Act, 1994, Shri Ali Ansari is vested with the powers of District Transport Officer and Taxation Officer, Siwan, from the date of assuming charge."
+   ],
+   "effective_hi": "प्रभार ग्रहण की तिथि से",
+   "effective_en": "From the date of assuming charge",
+   "notifications": [],
+   "dept_list": [
+    "Transport Department"
+   ]
+  },
+  {
+   "date": "2026-8-12",
+   "date_display": "12 Aug 2026",
+   "file": "32_1_2026.pdf",
+   "number": "32",
+   "pages": 17,
+   "type": "Ordinary",
+   "summary_status": "ready",
+   "department": "Home Department and Bihar Hindu Religious Trusts Board",
+   "department_hi": "गृह विभाग एवं बिहार राज्य धार्मिक न्यास बोर्ड",
+   "title_hi": "बिहार पुलिस वित्तीय अधिकार संशोधन, चुनाव दंडाधिकारी नियुक्ति और धार्मिक न्यास समितियों का गठन",
+   "title_en": "Bihar Police financial powers amended, election magistrates appointed, and religious trust committees formed",
+   "summary_hi": [
+    "गृह विभाग (आरक्षी शाखा) द्वारा बिहार पुलिस हस्तक खंड-1 के नियम 1150 और 1151 (ख) में संशोधन करते हुए पुलिस महानिदेशक को 10,00,000 रुपये तक और क्षेत्रीय पुलिस महानिरीक्षक/उप-महानिरीक्षक को 2,50,000 रुपये तक की लागत वाली आवासीय एवं गैर-आवासीय भवन परियोजनाओं की स्वीकृति देने हेतु प्राधिकृत किया गया है।",
+    "भारतीय नागरिक सुरक्षा संहिता, 2023 की धाराओं के अंतर्गत दरभंगा, अरवल और पटना जिलों में पैक्स चुनाव 2026 तथा बिहार विधानसभा उप-चुनाव 2026 के मतदान कार्यों हेतु विभिन्न पदाधिकारियों को विशेष कार्यपालक दंडाधिकारी नियुक्त किया गया है।",
+    "बिहार विद्यालय परीक्षा समिति से संबद्ध माध्यमिक/उच्च माध्यमिक विद्यालयों के सेवाशर्त मार्गदर्शक 2017 में संशोधन अधिसूचित किए गए हैं, जिसके तहत प्रत्येक माध्यमिक विद्यालय में प्रधानाध्यापक सहित कम से कम 09 स्नातक प्रशिक्षित शिक्षक और आवश्यक गैर-शिक्षण कर्मी का प्रावधान किया गया है।",
+    "मगध प्रमंडल, गया के आयुक्त कार्यालय द्वारा नवादा एवं जहानाबाद जिलों के विभिन्न अधिकारियों को बिहार और उड़ीसा लोक मांग वसूली अधिनियम, 1914 की धारा 3(3) के तहत सर्टिफिकेट पदाधिकारी की शक्ति प्रत्यार्जित की गई है, तथा बिहार राज्य धार्मिक न्यास बोर्ड द्वारा विभिन्न मंदिरों एवं न्यासों के लिए महंतों की नियुक्ति और नई न्यास समितियों का गठन किया गया है।"
+   ],
+   "summary_en": [
+    "The Home Department (Reserve Branch) amended rules 1150 and 1151(b) of the Bihar Police Manual Volume-1, empowering the Director General of Police to approve building projects up to Rs. 10,00,000 and regional Inspector Generals/Deputy Inspector Generals to approve projects up to Rs. 2,50,000.",
+    "Various officials have been appointed as Special Executive Magistrates under the Bharatiya Nagarik Suraksha Sanhita, 2023 for election duties relating to PACS Elections 2026 and Bihar Legislative Assembly By-Elections 2026 in Darbhanga, Arwal, and Patna districts.",
+    "Amendments to the 2017 service condition guidelines for personnel of secondary and higher secondary schools affiliated with the Bihar School Examination Board have been notified, mandating at least 09 graduate trained teachers and specific non-teaching staff in each secondary school.",
+    "The Commissioner's Office of Magadh Division, Gaya delegated certificate officer powers under the Bihar and Orissa Public Demand Recovery Act, 1914 to officers in Nawada and Jehanabad districts, and the Bihar State Religious Trusts Board issued orders regarding the appointment of mahants and constitution of trust committees for various temples."
+   ],
+   "effective_hi": "यह राजपत्र में इसके प्रकाशन की तिथि से प्रवृत्त होगा (कुछ आदेशों और संशोधनों के संबंध में तत्काल प्रभाव या विशिष्ट तिथियां उल्लिखित हैं)।",
+   "effective_en": "It shall come into force from the date of its notification in the official gazette (with immediate effect or specific dates mentioned for certain orders and amendments).",
+   "notifications": [],
+   "dept_list": [
+    "Home Department and Bihar Hindu Religious Trusts Board"
+   ]
+  },
+  {
+   "date": "2026-8-11",
+   "date_display": "11 Aug 2026",
+   "file": "974_2_2026.pdf",
+   "number": "974",
+   "pages": 2,
+   "type": "Extra Ordinary",
+   "summary_status": "ready",
+   "department": "Labour Resources and Migrant Workers' Department",
+   "department_hi": "श्रम संसाधन एवं प्रवासी श्रमिक कल्याण विभाग",
+   "title_hi": "श्रम आयुक्त को एकल अनुज्ञप्ति प्राधिकारी के आदेश के खिलाफ अपील सुनने हेतु अपीलीय प्राधिकार नियुक्त किया गया",
+   "title_en": "Labour Commissioner appointed as Appellate Authority to hear appeals against Single Licensing Officer orders",
+   "summary_hi": [
+    "बिहार सरकार के श्रम संसाधन एवं प्रवासी श्रमिक कल्याण विभाग द्वारा व्यावसायिक सुरक्षा, स्वास्थ्य और कार्यदशा संहिता, 2020 (2020 का 37) की धारा 119 की उपधारा (6) के तहत प्रदत्त शक्तियों का प्रयोग करते हुए एक अधिसूचना जारी की गई है।",
+    "इस अधिसूचना के अनुसार, बिहार के राज्यपाल ने श्रम आयुक्त, बिहार को इस संहिता की धारा 119 के तहत अधिसूचित एकल अनुज्ञप्ति प्राधिकारी के आदेशों के विरुद्ध अपील की सुनवाई के लिए अपीलीय प्राधिकार के रूप में नियुक्त किया है।",
+    "यह आदेश राज्यपाल के आदेश से और उनके नाम पर विशेष सचिव उपेंद्र प्रसाद द्वारा जारी किया गया है, जिसका संदर्भ संख्या 01/OSHC-03/2026 और एस.ओ. 189 है।"
+   ],
+   "summary_en": [
+    "The Labour Resources and Migrant Workers' Department of the Government of Bihar has issued a notification exercising the powers conferred by sub-section (6) of section 119 of the Occupational Safety, Health and Working Conditions Code, 2020 (37 of 2020).",
+    "According to this notification, the Governor of Bihar has appointed the Labour Commissioner, Bihar as the Appellate Authority to hear appeals against the orders of the Single Licensing Officer notified under section 119 of the Code.",
+    "This notification, bearing reference number 01/OSHC-03/2026 and S.O. 189, has been issued by the order of the Governor of Bihar through Special Secretary Upendra Prasad."
+   ],
+   "effective_hi": "यह अधिसूचना बिहार राजपत्र में प्रकाशन की तिथि से प्रवृत्त होगी।",
+   "effective_en": "This notification will come into force from the date of its publication in the Bihar Gazette.",
+   "notifications": [],
+   "dept_list": [
+    "Labour Resources and Migrant Workers' Department"
    ]
   },
   {
